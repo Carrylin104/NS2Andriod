@@ -2,7 +2,18 @@
 
 NS2Andriod 是一个 Android 游戏库，配有电脑端 Switch 游戏导入工具。你可以在手机里选游戏，让电脑通过 USB 构建并传入游戏模块，再在游戏库中直接启动。Switch 2 游戏也可以登记到库里，通过另行安装的 Swap2‑Native 启动。
 
-[下载 0.18.0 Preview 1](https://github.com/Carrylin104/NS2Andriod/releases/tag/v0.18.0-preview.1) · [安装与导入指南](docs/PREVIEW.md) · [真机测试记录](docs/PREVIEW-TESTING.md) · [反馈问题](https://github.com/Carrylin104/NS2Andriod/issues)
+[下载 0.18.0 Preview 1](https://github.com/Carrylin104/NS2Andriod/releases/tag/v0.18.0-preview.1) · [安装与导入指南](docs/PREVIEW.md)
+
+## 小米 15 Pro 实机截图
+
+| 游戏库 | 游戏导入 | 画质设置 |
+| --- | --- | --- |
+| <img src="docs/images/mi15-preview/library.webp" alt="小米 15 Pro 上的游戏库与奥德赛卡片" width="270"> | <img src="docs/images/mi15-preview/import.webp" alt="小米 15 Pro 上的 Switch 游戏导入页" width="270"> | <img src="docs/images/mi15-preview/graphics.webp" alt="小米 15 Pro 上的单游戏画质设置" width="270"> |
+| 查看封面和版本，从卡片直接启动。 | 选择本体和更新，或从电脑目录导入。 | 调整画面比例、缩放滤镜、锐化和抗锯齿。 |
+
+<img src="docs/images/mi15-preview/odyssey.webp" alt="奥德赛在小米 15 Pro 上的帽子国实机画面" width="820">
+
+《奥德赛》帽子国跑图，移动片段实测约 **39.8 FPS**。
 
 ## 首次使用
 
