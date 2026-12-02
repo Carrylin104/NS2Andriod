@@ -22,7 +22,7 @@ The profile sets these for you (`android.tsv`); a player changes the pause menu 
 | `DM_PIN_REPLAY=prime` | pin the replay thread to fast cores: 0 = no, "prime" = the fastest core, "need" = the fastest core only while the replay is slow, other values = the big cores |
 | `DM_VK_PASS_SPLIT=128` | split a pass into command buffers every N draws; 0 = never |
 | `DM_VK_PASS_SPLIT_DEPTH=1` | with DM_VK_PASS_SPLIT: also split a pass that has a depth attachment (it writes back a depth texel before the second part, for Adreno's LRZ); 0 or unset = such … |
-| `DM_FPS_PIN=30` | pin the governor at 60, 40 or 30 fps; 0 = no pin |
+| `DM_FPS_PIN=30` | pin the governor at 60, 40 or 30 fps; 0 = no pin; an eligible game's saved menu choice overrides this default |
 
 Read the profile's porting log in the comment header of [`android.tsv`](android.tsv). Back to the [games list](../../../../README.md#games).
 <!-- end of the game facts -->

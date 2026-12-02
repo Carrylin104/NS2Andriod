@@ -19,7 +19,7 @@ The profile sets these for you (`android.tsv`); a player changes the pause menu 
 | `docked=0` | pause menu default on first launch: docked mode (1) or handheld mode (0) |
 | `fps=1` | pause menu default on first launch: frame-rate counter shown (1) or hidden (0) |
 | `DM_FPS_TARGET=0` | the frame rate the game is held to; 0 = the game's own |
-| `DM_FPS_PIN=60` | pin the governor at 60, 40 or 30 fps; 0 = no pin |
+| `DM_FPS_PIN=60` | pin the governor at 60, 40 or 30 fps; 0 = no pin; an eligible game's saved menu choice overrides this default |
 | `DM_FPS_HOLD=off` | "off" = no frame hold; any other value holds |
 | `DM_VK_X_FLAT_VS=45cd97ab0aae9cdc:8` | vertex shaders (hex keys, key:n) whose outputs are made flat |
 

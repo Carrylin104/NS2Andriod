@@ -1,12 +1,43 @@
-# NS2Andriod Preview
+# NS2Andriod
 
-NS2Andriod is an Android game library with a companion desktop importer. The preview APK opens with an empty library. Android 12 or newer and an ARM64 device are required. Support varies by game and device. The package `org.nx2a.shell.preview` keeps its data separate from earlier local builds.
+NS2Andriod 是一个 Android 游戏库，配有电脑端 Switch 游戏导入工具。你可以在手机里选游戏，让电脑通过 USB 构建并传入游戏模块，再在游戏库中直接启动。Switch 2 游戏也可以登记到库里，通过另行安装的 Swap2‑Native 启动。
 
-[Preview build and import guide · 预览版构建与导入](docs/PREVIEW.md)
+[下载 0.18.0 Preview 1](https://github.com/Carrylin104/NS2Andriod/releases/tag/v0.18.0-preview.1) · [安装与导入指南](docs/PREVIEW.md) · [真机测试记录](docs/PREVIEW-TESTING.md) · [反馈问题](https://github.com/Carrylin104/NS2Andriod/issues)
 
-The desktop porter and native host build on [nx2android](https://github.com/shirai91/nx2android) and [nxnative](https://github.com/seedds/nxnative). Upstream usage and technical notes follow below.
+## 首次使用
+
+1. 在 **Android 12 或更新版本的 ARM64 手机**上安装 `NS2Andriod-Preview.apk`。首次打开时游戏库为空。预览版的包名为 `org.nx2a.shell.preview`，可和旧版并存，两者各自保存游戏库与存档。
+2. 在电脑上按指南安装工具并运行 `python -m porter autoport --pair`。把生成的 `NS2Andriod-computer.cer` 发送到手机，在「添加游戏 → 添加 Switch 游戏包 → 电脑游戏目录」选择证书，核对完整 SHA‑256 指纹后确认配对。
+3. 手机通过 USB 连接电脑并开启调试。在电脑启动导入服务，手机端选中自有游戏文件，点击「开始移植到手机」。电脑完成构建后会自动传包，游戏会出现在库里。第一次构建和传输所需时间取决于游戏大小、电脑速度与 USB 连接。
+4. 迁移旧进度时，先保留一份 `.nx2asave` 备份。新版导入同一款游戏后，从游戏卡片的「⋯ → 游戏存档 → 导入存档」选择副本，再启动游戏验证进度。
+
+## 游戏库能做什么
+
+| 功能 | 使用方式 |
+| --- | --- |
+| 浏览游戏 | 按名称搜索，按平台筛选，把常玩的游戏加入收藏或合集。 |
+| 单游戏设置 | 使用游戏卡片的「游戏设置」调节受支持的画面比例、渲染比例、抗锯齿和帧率选项。可用项目因运行模块而异。 |
+| 实体手柄 | 连接蓝牙或 USB 手柄，在手柄页测试按键、摇杆和十字键，配置映射。 |
+| 存档管理 | 为支持的本地运行游戏导入、导出存档，并用备份时间线恢复进度。 |
+| Switch 2 入口 | 登记游戏并打开 Swap2‑Native。运行和存档由该应用管理。 |
+
+预览 APK 从空库开始。请自行准备游戏文件，将游戏包、存档和签名私钥留在本地。桌面导入模块使用独立签名，配对时只需复制公开的 `.cer` 证书。
+
+## 真机表现
+
+0.18.0 Preview 1 已在小米 15 Pro 上跑通《超级马力欧 奥德赛》1.3.0 的空库导入、独立进程启动和旧进度读取。帽子国短测的实际画面呈现约为 **40 FPS**，其中可确认的跑动片段为 **39.8 FPS**。其他游戏、场景和设备的表现可能不同。 [采样方法和数据](docs/PREVIEW-TESTING.md)
+
+## 源码构建与反馈
+
+空库 APK 可从干净的仓库构建，构建命令和依赖版本见指南。电脑导入代码在 `porter/`，Android 启动器在 `mobile-library/shell/`，ARM64 运行时和图形代码在 `nxnative/`。遇到问题时，请在 Issues 中写明手机型号、Android 版本、预览版与游戏版本、出错步骤和提示文字。提交日志前请移除个人路径和账号信息。
+
+[构建说明](docs/PREVIEW.md) · [空库构建工作流](https://github.com/Carrylin104/NS2Andriod/actions/workflows/android-preview.yml)
+
+**English** · NS2Andriod is an ARM64 Android game library with a USB-connected desktop importer for Switch titles. The preview starts with an empty library and keeps data separate from earlier local builds. See the [preview guide](docs/PREVIEW.md) for installation, pairing and source builds.
 
 ## Upstream nx2android
+
+The desktop porter and native host build on [nx2android](https://github.com/shirai91/nx2android) and [nxnative](https://github.com/seedds/nxnative). The game list and device notes below document upstream compatibility. The [preview test record](docs/PREVIEW-TESTING.md) covers this release's own device checks.
 
 <h1 align="center">
   <picture>
