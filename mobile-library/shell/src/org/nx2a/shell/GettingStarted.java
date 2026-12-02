@@ -22,7 +22,7 @@ final class GettingStarted {
         page.action(R.string.game_import_prepared, true, preparedImport);
 
         page.action(R.string.s2_global_guide, true, guide);
-        page.footer(R.string.guide_back_library, page::dismiss);
+        page.footer(R.string.guide_back_library, activity::dismissSettingsPages);
         activity.showSettingsPage(page);
     }
 }
