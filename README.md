@@ -1,6 +1,6 @@
 # NS2Andriod
 
-NS2Andriod 是一款 Android 游戏库，支持通过电脑和 USB 导入 Switch 游戏。
+NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Switch 游戏，再从手机上的游戏卡片启动、调整画质或迁移存档。Switch 2 游戏也可登记在同一游戏库，通过另外安装的 Swap2‑Native 启动。
 
 **[下载 APK · 0.18.0 Preview 1](https://github.com/Carrylin104/NS2Andriod/releases/download/v0.18.0-preview.1/NS2Andriod-Preview.apk)** · Android 12 及以上，ARM64
 
@@ -15,13 +15,57 @@ NS2Andriod 是一款 Android 游戏库，支持通过电脑和 USB 导入 Switch
 
 《奥德赛》帽子国跑图，移动片段实测约 **39.8 FPS**。
 
+## 主要功能
+
+| 功能 | 可以怎么用 |
+| --- | --- |
+| 游戏库 | 查找游戏并按平台筛选。Switch 游戏可收藏、标记游玩进度，游戏也可加入合集。 |
+| Switch 导入 | 扫描电脑目录中的本体和配套更新、DLC，查看构建与传输进度。也可以导入已构建的模块和数据包。 |
+| 单游戏画质 | 为游戏分别选择画面比例、缩放滤镜、锐化和 FXAA。画质和帧率监测选项取决于运行模块。 |
+| 手柄与触控 | 连接蓝牙或 USB 手柄，测试按键、摇杆和十字键，调整映射与摇杆死区。游戏也支持自定义触控布局。 |
+| 存档 | 对支持的本地运行游戏导出或导入 `.nx2asave`，也可从备份时间线恢复进度。 |
+
 ## 快速上手
 
-1. 下载并安装 `NS2Andriod-Preview.apk`，打开空游戏库。
-2. 按指南装好电脑工具，运行 `python -m porter autoport --pair`。在手机的「文件 → 添加 Switch 游戏包 → 电脑游戏目录」选择证书，核对 SHA‑256 指纹后配对。
-3. 用 USB 连接手机并允许调试，在电脑启动导入服务。手机选中自有的 Switch 游戏后开始移植，入库后点「开始游戏」。
+1. 下载并安装 `NS2Andriod-Preview.apk`。打开后从空游戏库开始。
+2. 按指南装好电脑工具，运行 `python -m porter autoport --pair`。把生成的公开证书复制到手机，在「文件 → 添加 Switch 游戏包 → 电脑游戏目录」选择证书，核对完整 SHA‑256 指纹后配对。
+3. 用 USB 连接手机并允许调试。在电脑运行以下命令，把示例目录换成自有游戏所在的目录。
 
-Switch 2 游戏需另行安装 Swap2‑Native。详细安装、配对和存档迁移步骤见 [使用指南](docs/PREVIEW.md)。
+   ```sh
+   python -m porter autoport --package org.nx2a.shell.preview --library "path/to/switch-games"
+   ```
+
+4. 在手机的「电脑游戏目录」选择游戏并开始移植。等导入完成，在游戏卡片上点「开始游戏」。
+
+导入页里的 `Start-AutoPort` 指的是电脑端导入服务。公开预览版用上面的命令启动它。
+
+[完整使用指南](docs/PREVIEW.md)
+
+## 支持范围
+
+| 项目 | 当前预览版 |
+| --- | --- |
+| Android 设备 | ARM64，Android 12 或更新版本。具体游戏的启动和表现取决于游戏版本、设备和图形驱动。 |
+| Switch | 可扫描 `.nsp`、`.xci`、`.nsz` 和 `.xcz`。需要自有游戏本体，部分游戏需要匹配的更新或额外本地数据。 |
+| Switch 2 | 在「文件 → Switch 2 游戏 → 添加到游戏库」登记 `.nup`。启动、画质设置和存档由 Swap2‑Native 管理。 |
+
+0.18.0 Preview 1 已在小米 15 Pro 上完成《奥德赛》1.3.0 的空库导入、独立进程启动和存档恢复。截图下方的帧率来自帽子国的短时移动采样，适用于所测场景。 [实测记录](docs/PREVIEW-TESTING.md)
+
+## 常见问题
+
+**手机看不到电脑目录里的游戏？** 先解锁手机并确认已允许 USB 调试，然后在电脑执行 `python -m porter devices`。设备状态为 `device` 后，再检查证书配对、导入服务和 `--library` 指定的目录，最后在手机点「重新扫描」。
+
+**游戏能导入，但启动失败？** 用 `python -m porter profiles` 对照已测游戏版本，并记录启动时出现的提示。导入成功表示游戏文件已入库，启动表现还取决于版本、设备和图形驱动。
+
+**怎样接着玩旧进度？** 在旧版导出 `.nx2asave`。在预览版先导入同一款游戏，再从游戏卡片打开「⋯ → 游戏存档 → 导入存档」，选择备份副本并启动验证。预览版与旧版各自保存游戏库和存档。
+
+**换电脑后为什么需要重新导入？** 手机按证书识别配对电脑。换证书后，用新配对的电脑重新生成并导入模块，游戏存档会保留。向手机传输公开 `.cer` 文件即可，签名私钥留在电脑上。
+
+## 源码构建与反馈
+
+在配置好 Python、JDK 和 Android 工具链后，从源码根目录运行 `python -m porter shell --preview --out dist/preview`，即可构建空游戏库 APK。依赖版本和覆盖安装的签名说明见使用指南。
+
+反馈时请注明启动器版本、手机型号、Android 版本、游戏版本和复现步骤。截图与日志可以帮助排查，分享前请裁掉账号、通知、设备序列号和本地路径。 [问题反馈](https://github.com/Carrylin104/NS2Andriod/issues)
 
 <details>
 <summary>上游游戏列表与说明</summary>
