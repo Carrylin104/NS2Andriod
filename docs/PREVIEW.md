@@ -2,17 +2,17 @@
 
 首次打开时，游戏库为空。预览版可与原启动器并存，两者的游戏库、设置和存档独立。Switch 游戏由 USB 连接的电脑转换并导入，Switch 2 游戏通过另外安装的 Swap2-Native 运行。
 
-当前公开 APK 为 Preview 1。源码中的 Preview 2 候选增加了「首次使用」和游戏所需的 BC 纹理能力检查。两版均可从底栏「文件」打开导入菜单。
+Preview 2 增加了「首次使用」和游戏所需的 BC 纹理能力检查。也可从底栏「文件」打开导入菜单。 [Preview 2 发布页](https://github.com/Carrylin104/NS2Andriod/releases/tag/v0.18.0-preview.2)
 
 [English quick start](#english-quick-start)
 
 ## 手机安装与兼容性
 
 1. 在支持 `arm64-v8a`、运行 Android 12 或以上的手机上打开 `NS2Andriod-Preview.apk`。如果系统询问是否允许安装，请对当前打开 APK 的浏览器或文件管理器授权。 [预览版下载](https://github.com/Carrylin104/NS2Andriod/releases)
-2. 打开 NS2Andriod Preview。Preview 2 候选版在空库首次启动时可显示「首次使用」，可从该页直接检查设备、配对电脑或选择导入方式。关闭后可从「关于 → 首次使用」再打开。也可以直接从底栏「文件」选择导入方式。
-3. 从「设置 → GPU 驱动 → 设备图形体检」检查 GPU、Vulkan 和 BC 纹理压缩支持。Preview 2 候选版也显示系统版本、支持的 Android ABI 和应用可用存储。
+2. 打开 NS2Andriod Preview。空库首次启动时会显示「首次使用」，可从该页直接检查设备、配对电脑或选择导入方式。关闭后可从「关于 → 首次使用」再打开。也可以直接从底栏「文件」选择导入方式。
+3. 从「设置 → GPU 驱动 → 设备图形体检」检查系统版本、支持的 Android ABI、应用可用存储、GPU、Vulkan 和 BC 纹理压缩支持。
 
-用 Vulkan 的 Switch 移植版需要系统驱动提供 Vulkan。如果游戏的配置要求原生 BC 纹理，Preview 2 候选版会在电脑游戏目录中先检查手机，再决定是否可以发起移植。导入已构建模块时也会在解包前检查。带软件解码的其他移植版可能仍能运行，性能取决于游戏和手机。
+用 Vulkan 的 Switch 移植版需要系统驱动提供 Vulkan。如果游戏的配置要求原生 BC 纹理，Preview 2 会在电脑游戏目录中先检查手机，再决定是否可以发起移植。导入已构建模块时也会在解包前检查。带软件解码的其他移植版可能仍能运行，性能取决于游戏和手机。
 
 只使用 Switch 2 游戏库时，可直接按「添加 Switch 2 游戏」操作。通过电脑从 Switch 原包构建时，再配置以下工具。
 
@@ -103,7 +103,7 @@ python -m porter autoport --pair
 
 在「文件 → 添加 Switch 游戏包」先点「选择游戏本体」，再按需点「选择更新或 DLC（可选）」。点「开始移植到手机」前，确保电脑已配对、USB 已连接，且电脑上的自动导入命令正在运行。文件会暂存到电脑进行转换，构建成功后传回手机。如果只使用手机文件，启动命令可以省略 `--library`。
 
-已有配套的 `.nx2amodule` 和 `.nx2agame` 文件时，可用同页的「导入已构建的安卓包」。模块必须由已配对电脑签名，模块与游戏数据须来自同一次导出。
+已有配套的 `.nx2amodule` 和 `.nx2agame` 文件时，可用同页的「导入已构建的安卓包」。模块必须由已配对电脑签名，模块与游戏数据须来自同一次导出。如果系统文件选择器无法同时选中两个文件，先导入 `.nx2amodule`，再从同一入口导入 `.nx2agame`。
 
 ## 添加 Switch 2 游戏
 
@@ -163,9 +163,9 @@ python -m porter shell --preview --out dist/preview
 
 ## English quick start
 
-Install the release APK on a device that supports `arm64-v8a` and runs Android 12 or later. The Preview starts with an empty library and uses its own application data. The published APK is Preview 1. In the Preview 2 source candidate, **Getting started** opens import and device checks, and you can reopen it from **About**. Both versions provide the import paths under **Files**.
+Install the Preview 2 APK on a device that supports `arm64-v8a` and runs Android 12 or later. The Preview starts with an empty library and uses its own application data. **Getting started** opens import and device checks, and you can reopen it from **About**. You can also find import options under **Files**.
 
-**Settings → GPU drivers → Device graphics check** reports your GPU, Vulkan and BC texture compression support. The Preview 2 candidate also reports your Android version and available app storage. It blocks games that explicitly require hardware BC if the system Vulkan driver does not report the feature. Other ports may provide software decoding.
+**Settings → GPU drivers → Device graphics check** reports your GPU, Vulkan, BC texture compression support, Android version and available app storage. Preview 2 blocks games that explicitly require hardware BC if the system Vulkan driver does not report the feature. Other ports may provide software decoding.
 
 Use the [Windows PowerShell](#windows-powershell) or [macOS/Linux](#macos-与-linux) commands above to set up Python 3.11+, JDK 17, Android SDK Platform 35, Build Tools 35.0.1, Android Platform-Tools and NDK r27c. To build an empty APK, run `python -m porter shell --preview --out dist/preview`.
 

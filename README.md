@@ -2,7 +2,7 @@
 
 NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Switch 游戏，再从手机上的游戏卡片启动、调整画质或迁移存档。Switch 2 游戏也可登记在同一游戏库，通过另外安装的 Swap2‑Native 启动。
 
-**[下载 APK · 0.18.0 Preview 1](https://github.com/Carrylin104/NS2Andriod/releases/download/v0.18.0-preview.1/NS2Andriod-Preview.apk)** · Android 12 及以上，ARM64
+**[下载 APK · 0.18.0 Preview 2](https://github.com/Carrylin104/NS2Andriod/releases/download/v0.18.0-preview.2/NS2Andriod-Preview.apk)** · Android 12 及以上，ARM64
 
 首次安装建议先检查系统版本、剩余空间和 Vulkan 支持，再按手上的文件选择导入方式。 [快速上手](#快速上手) · [完整使用指南](docs/PREVIEW.md)
 
@@ -29,13 +29,13 @@ NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Swi
 
 ## 快速上手
 
-下载安装 APK 后，从空游戏库开始。源码中的 Preview 2 会在空库首启显示「首次使用」，从中可检查设备或选择导入方式。使用 Preview 1 时，直接从底栏「文件」进入下表对应入口。
+下载安装 APK 后，从空游戏库开始。Preview 2 在空库首启显示「首次使用」，从中可检查设备或选择导入方式。以下入口也可从底栏「文件」打开。
 
 | 手上的文件 | 从哪里开始 |
 | --- | --- |
 | 电脑上的 Switch `.nsp`、`.xci`、`.nsz` 或 `.xcz` | 「文件 → 添加 Switch 游戏包 → 电脑游戏目录」，按下面的步骤配对并导入。 |
 | 手机上的 Switch 2 `.nup` | 「文件 → Switch 2 游戏 → 添加到游戏库」。启动时需要另行安装的 Swap2‑Native。 |
-| 已构建的 `.nx2amodule` 和 `.nx2agame` | 先配对签名电脑，再到「文件 → 添加 Switch 游戏包 → 导入已构建的安卓包」同时选择两个文件。 |
+| 已构建的 `.nx2amodule` 和 `.nx2agame` | 先配对签名电脑，再到「文件 → 添加 Switch 游戏包 → 导入已构建的安卓包」。也可以先选模块，再选游戏数据包。 |
 
 ### 用电脑导入 Switch 游戏
 
@@ -61,7 +61,7 @@ Preview 1 导入页里的 `Start-AutoPort` 指的是电脑端导入服务，用�
 | Switch | 可扫描 `.nsp`、`.xci`、`.nsz` 和 `.xcz`。需要自有游戏本体，部分游戏需要匹配的更新或额外本地数据。 |
 | Switch 2 | 在「文件 → Switch 2 游戏 → 添加到游戏库」登记 `.nup`。启动、画质设置和存档由 Swap2‑Native 管理。 |
 
-0.18.0 Preview 1 已在小米 15 Pro 上完成《奥德赛》1.3.0 的空库导入、独立进程启动和存档恢复。截图下方的帧率来自帽子国的短时移动采样，适用于所测场景。 [实测记录](docs/PREVIEW-TESTING.md)
+Preview 2 在小米 15 Pro 上从空库完成设备体检、电脑配对和《奥德赛》1.3.0 的已构建包导入，并在独立游戏进程里打开初次启动界面。Preview 1 另外验证了 USB 自动导入和存档恢复，截图下方的帧率来自该版在帽子国的短时移动采样。 [实测记录](docs/PREVIEW-TESTING.md)
 
 ## 常见问题
 
