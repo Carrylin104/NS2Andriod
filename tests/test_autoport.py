@@ -77,6 +77,16 @@ def export_fixture(tools, bridge, source, output, *, module_key=None):
 
 
 class AutoPort(unittest.TestCase):
+    def test_catalog_reports_profile_bc_requirements(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for title, requires_bc in ((TITLE, False), ('01007EF00011E000', True)):
+                with self.subTest(title=title):
+                    base = root / f'Fixture [{title}][v0].nsp'
+                    base.write_bytes(package(title))
+                    game = pc_library.Game(int(title, 16), [base], [], [], [])
+                    self.assertIs(game.describe()['requires_bc'], requires_bc)
+
     def test_preview_exports_its_public_certificate_and_signs_with_the_computer_key(self):
         with tempfile.TemporaryDirectory() as tmp, patch('builtins.print') as log:
             home = Path(tmp)

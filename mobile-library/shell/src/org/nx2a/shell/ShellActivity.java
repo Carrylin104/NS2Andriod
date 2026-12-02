@@ -14,6 +14,7 @@ import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -81,6 +82,7 @@ public final class ShellActivity extends Activity {
     private static final String DARK_THEME = "launcher_dark";
     private static final String LAUNCHER_THEME = "launcher_theme";
     private static final String LAUNCHER_ORIENTATION = "launcher_orientation";
+    private static final String FIRST_RUN_SEEN = "first_run_seen";
     private static final int FOLLOW_SYSTEM = 0;
     private static final int PORTRAIT = 1;
     private static final int LANDSCAPE = 2;
@@ -302,6 +304,11 @@ public final class ShellActivity extends Activity {
         openShortcut();
         refreshGames(false);
         main.post(checkAutoPort);
+        if (PcPairing.isPreview(this) && store != null && store.games.isEmpty()
+                && switch2Games().isEmpty() && session == null && pendingTitle == null
+                && !importing && settingsPages.isEmpty() && !shellOptions().getBoolean(FIRST_RUN_SEEN, false)) {
+            showGettingStarted();
+        }
     }
 
     @Override protected void onPause() {
@@ -389,7 +396,7 @@ public final class ShellActivity extends Activity {
         }
         try {
             startActivityForResult(pick, request);
-        } catch (android.content.ActivityNotFoundException error) {
+        } catch (android.content.ActivityNotFoundException | SecurityException error) {
             feedback(R.string.denied);
         }
     }
@@ -400,7 +407,7 @@ public final class ShellActivity extends Activity {
         if (importPage != null) importPage.dismiss();
         SettingsPage page = new SettingsPage(this, R.string.autoport_title);
         importPage = page;
-        page.note(R.string.game_import_help);
+        page.note(PcPairing.isPreview(this) ? R.string.preview_game_import_help : R.string.game_import_help);
         page.section(R.string.game_import_base);
         page.action(importBase == null ? R.string.game_import_choose_base : R.string.game_import_change_base,
             true, () -> pickGame(PICK_IMPORT_BASE));
@@ -607,6 +614,7 @@ public final class ShellActivity extends Activity {
             case "ready": return R.string.autoport_importing;
             case "installed": return R.string.autoport_installed;
             case "unsupported": return R.string.autoport_unsupported;
+            case "gpu_bc_required": return R.string.gpu_bc_required;
             case "bad_package": return R.string.autoport_bad_package;
             case "selection_mismatch": return R.string.game_import_selection_mismatch;
             case "failed": return R.string.autoport_failed;
@@ -638,7 +646,10 @@ public final class ShellActivity extends Activity {
                 game = job.install(store);
             } catch (RuntimeStore.Failure error) {
                 message = error.message;
-                outcome = message == R.string.autoport_older ? "older" : message == R.string.space ? "space" : "import_failed";
+                if (message == R.string.gpu_bc_required) outcome = "gpu_bc_required";
+                else if (message == R.string.autoport_older) outcome = "older";
+                else if (message == R.string.space) outcome = "space";
+                else outcome = "import_failed";
             } catch (IOException | JSONException error) {
                 android.util.Log.w("NX2A", "Automatic port import failed", error);
                 message = R.string.transfer_failed;
@@ -846,29 +857,51 @@ public final class ShellActivity extends Activity {
         page.note(Formatter.formatFileSize(this, game.optLong("bytes")));
         String status = game.optString("support");
         if ("supported".equals(status) || "derived".equals(status) || "wip".equals(status)) {
-            page.footer(R.string.autoport_pc_build, () -> {
-                page.dismiss();
-                if (pcPortPage != null) pcPortPage.dismiss();
-                if (autoPortPage != null) autoPortPage.dismiss();
+            Runnable queueBuild = () -> queuePcGame(page, title, name);
+            if (PcPairing.isPreview(this) && game.optBoolean("requires_bc")) {
+                TextView state = page.note(getText(R.string.device_graphics_checking));
                 worker.execute(() -> {
-                    int result = R.string.autoport_queued;
-                    try { AutoPortJob.stagePc(autoPortRoot, title, name); }
-                    catch (RuntimeStore.Failure error) { result = error.message; }
-                    catch (IOException | JSONException error) { result = R.string.autoport_failed; }
-                    int message = result;
+                    boolean supportsBc = DeviceGraphics.inspect().bc;
                     main.post(() -> {
-                        if (isDestroyed() || isFinishing()) return;
-                        feedback(message);
-                        showAutoPortPage();
+                        if (!page.isShowing()) return;
+                        if (supportsBc) {
+                            state.setVisibility(android.view.View.GONE);
+                            page.footer(R.string.autoport_pc_build, queueBuild);
+                        } else {
+                            state.setText(R.string.gpu_bc_required);
+                        }
                     });
                 });
-            });
+            } else {
+                page.footer(R.string.autoport_pc_build, queueBuild);
+            }
         }
         showSettingsPage(page);
     }
 
+    private void queuePcGame(SettingsPage page, String title, String name) {
+        page.dismiss();
+        if (pcPortPage != null) pcPortPage.dismiss();
+        if (autoPortPage != null) autoPortPage.dismiss();
+        worker.execute(() -> {
+            int result = R.string.autoport_queued;
+            try { AutoPortJob.stagePc(autoPortRoot, title, name); }
+            catch (RuntimeStore.Failure error) { result = error.message; }
+            catch (IOException | JSONException error) { result = R.string.autoport_failed; }
+            int message = result;
+            main.post(() -> {
+                if (isDestroyed() || isFinishing()) return;
+                feedback(message);
+                showAutoPortPage();
+            });
+        });
+    }
+
     private void showDeviceGraphics() {
         SettingsPage page = new SettingsPage(this, R.string.device_graphics_title);
+        page.note(getString(R.string.device_setup_android, Build.VERSION.RELEASE, Build.VERSION.SDK_INT));
+        page.note(getString(R.string.device_setup_abis, String.join(", ", Build.SUPPORTED_ABIS)));
+        page.note(getString(R.string.device_setup_space, Formatter.formatFileSize(this, getFilesDir().getUsableSpace())));
         TextView state = page.note(getText(R.string.device_graphics_checking));
         showSettingsPage(page);
         worker.execute(() -> {
@@ -889,7 +922,7 @@ public final class ShellActivity extends Activity {
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         try {
             startActivityForResult(open, GAME_FOLDER);
-        } catch (android.content.ActivityNotFoundException error) {
+        } catch (android.content.ActivityNotFoundException | SecurityException error) {
             feedback(R.string.denied);
         }
     }
@@ -2597,6 +2630,7 @@ public final class ShellActivity extends Activity {
         page.intro(getString(R.string.app_name), version, null);
         for (RuntimeStore.Game game : libraryOrder()) page.note(game.name + " · " + game.title);
         page.note(R.string.console_about_text);
+        if (PcPairing.isPreview(this)) page.action(R.string.first_run_title, true, this::showGettingStarted);
         page.action(R.string.s2_global_guide, true, this::showLauncherGuide);
         page.action(R.string.s2_global_folders, true, this::showLauncherFolders);
         page.action(R.string.activity_log, true, history::show);
@@ -2611,6 +2645,12 @@ public final class ShellActivity extends Activity {
     private void showLauncherGuide() {
         launcherEffects.play(LauncherEffects.Cue.OPEN);
         LauncherGuide.show(this);
+    }
+
+    void showGettingStarted() {
+        shellOptions().edit().putBoolean(FIRST_RUN_SEEN, true).apply();
+        GettingStarted.show(this, this::showDeviceGraphics, this::showPcPortPage, this::showImportPage,
+            this::showSwitch2Page, () -> pickGame(PICK_PREPARED_GAME), this::showLauncherGuide);
     }
 
     private void showLauncherFolders() {
@@ -2854,6 +2894,11 @@ public final class ShellActivity extends Activity {
 
     private void play(RuntimeStore.Game game, boolean compatibility) {
         if (session != null || importing) return;
+        int blocked = store.playbackBlock(game);
+        if (blocked != 0) {
+            feedback(blocked);
+            return;
+        }
         if (gameProcessAlive()) {
             feedback(R.string.busy);
             return;

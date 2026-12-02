@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_setup_android">Android %1$s（API %2$d）</string>
+    <string name="device_setup_abis">支持的 Android ABI：%1$s</string>
+    <string name="device_setup_space">应用可用存储空间：%1$s</string>
+</resources>

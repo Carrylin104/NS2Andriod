@@ -292,7 +292,8 @@ final class LibraryScreen extends LinearLayout {
         TextView emptyHint = text(R.string.empty_library, 14, colors.muted, regular);
         emptyHint.setGravity(Gravity.CENTER);
         append(empty, emptyHint, 5);
-        emptyAdd = button(R.string.import_short, true);
+        boolean preview = PcPairing.isPreview(activity);
+        emptyAdd = button(preview ? R.string.first_run_title : R.string.import_short, true);
         LayoutParams emptyAction = new LayoutParams(WRAP_CONTENT, WRAP_CONTENT);
         emptyAction.topMargin = dp(12);
         empty.addView(emptyAdd, emptyAction);
@@ -318,7 +319,10 @@ final class LibraryScreen extends LinearLayout {
             revealSelected(false);
         });
         add = dockItem(dock, R.drawable.s2_ic_folder, R.string.console_files, false);
-        emptyAdd.setOnClickListener(view -> add.performClick());
+        emptyAdd.setOnClickListener(view -> {
+            if (preview) activity.showGettingStarted();
+            else add.performClick();
+        });
         controllers = dockItem(dock, R.drawable.s2_ic_gamepad,
             landscape ? R.string.console_controls : R.string.controllers, false);
         shellSettings = dockItem(dock, R.drawable.s2_ic_settings, R.string.console_settings, false);
@@ -419,10 +423,11 @@ final class LibraryScreen extends LinearLayout {
         String versionText = switch2 ? packageVersion(selectedSwitch2) : switchVersion(selected);
         version.setText(versionText);
         version.setVisibility(versionText.isEmpty() ? GONE : VISIBLE);
-        boolean canRun = switch2 || store.canRun(selected);
+        int blocked = switch2 ? 0 : store.playbackBlock(selected);
+        boolean canRun = blocked == 0;
         boolean ready = switch2 || canRun && store.ready(selected);
         if (switch2) selectedStatus = R.string.catalog_platform_switch2;
-        else if (!canRun) selectedStatus = R.string.no_vulkan;
+        else if (!canRun) selectedStatus = blocked;
         else if (!ready) selectedStatus = R.string.missing_short;
         else selectedStatus = selected.port != null ? R.string.ready_installed : R.string.ready_local;
         updateStatus();

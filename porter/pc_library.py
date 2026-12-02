@@ -50,6 +50,7 @@ class Game:
             except (BuildError, ValueError):
                 support = 'unsupported'
         return {'id': f'{self.title:016X}', 'name': name, 'support': support, 'version': version,
+                'requires_bc': bool(android and 'bcn' in android.requires),
                 'base': base is not None, 'updates': len(set(self.updates)),
                 'dlc': len({title for title, _, _ in self.dlc}), 'mods': len(self.mods),
                 'bytes': sum(path.stat().st_size for path in self.packages())}

@@ -41,6 +41,7 @@
     <string name="denied">The selected file is inaccessible. Choose it again.</string>
     <string name="space">There is not enough storage to import this game.</string>
     <string name="no_vulkan">This device does not report Vulkan support.</string>
+    <string name="gpu_bc_required">This game requires native BC texture compression. The system Vulkan driver did not report support.</string>
     <string name="stopped">Game closed</string>
     <string name="failed">The game process ended unexpectedly.</string>
     <string name="opening">Starting the game…</string>

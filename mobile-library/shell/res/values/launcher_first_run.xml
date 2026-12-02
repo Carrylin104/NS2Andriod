@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview_game_import_help">For Switch game files, connect the phone by USB and run the importer on a paired computer. If your files are already on the computer, choose Computer game directory below.</string>
+    <string name="first_run_title">Getting started</string>
+    <string name="first_run_intro">Check graphics support or choose how to add your own games.</string>
+    <string name="first_run_switch">Switch via USB</string>
+    <string name="first_run_switch_help">Set up the import tool on your computer, connect your phone over USB, and pair with the public computer certificate.</string>
+    <string name="first_run_other_formats">Other formats</string>
+    <string name="first_run_switch2_help">Add a local .nup file to the library. Switch 2 games run in the separately installed Swap2-Native app.</string>
+    <string name="first_run_prepared_help">If you have a matching .nx2amodule and .nx2agame pair, select both files. The module must be signed by your paired computer.</string>
+</resources>

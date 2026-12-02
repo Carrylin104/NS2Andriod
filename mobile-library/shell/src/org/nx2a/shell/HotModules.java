@@ -98,6 +98,10 @@ final class HotModules {
             RuntimeStore.Game prior = automatic.get(game.title);
             if (store.removed(game) || (prior != null && (store.ready(prior) || atLeastAsNew(prior, game)))) return null;
         }
+        if (game.bcRequired) {
+            int block = store.playbackBlock(game);
+            if (block != 0) throw new RuntimeStore.Failure(block);
+        }
         Map<String, JSONObject> files = new LinkedHashMap<>();
         JSONArray rows = new JSONObject(RuntimeStore.utf8(descriptor)).getJSONArray("module_files");
         long total = 0;

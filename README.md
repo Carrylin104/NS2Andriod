@@ -4,6 +4,8 @@ NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Swi
 
 **[下载 APK · 0.18.0 Preview 1](https://github.com/Carrylin104/NS2Andriod/releases/download/v0.18.0-preview.1/NS2Andriod-Preview.apk)** · Android 12 及以上，ARM64
 
+首次安装建议先检查系统版本、剩余空间和 Vulkan 支持，再按手上的文件选择导入方式。 [快速上手](#快速上手) · [完整使用指南](docs/PREVIEW.md)
+
 ## 小米 15 Pro 实机截图
 
 | 游戏库 | 游戏导入 | 画质设置 |
@@ -27,7 +29,17 @@ NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Swi
 
 ## 快速上手
 
-1. 下载并安装 `NS2Andriod-Preview.apk`。打开后从空游戏库开始。
+下载安装 APK 后，从空游戏库开始。源码中的 Preview 2 会在空库首启显示「首次使用」，从中可检查设备或选择导入方式。使用 Preview 1 时，直接从底栏「文件」进入下表对应入口。
+
+| 手上的文件 | 从哪里开始 |
+| --- | --- |
+| 电脑上的 Switch `.nsp`、`.xci`、`.nsz` 或 `.xcz` | 「文件 → 添加 Switch 游戏包 → 电脑游戏目录」，按下面的步骤配对并导入。 |
+| 手机上的 Switch 2 `.nup` | 「文件 → Switch 2 游戏 → 添加到游戏库」。启动时需要另行安装的 Swap2‑Native。 |
+| 已构建的 `.nx2amodule` 和 `.nx2agame` | 先配对签名电脑，再到「文件 → 添加 Switch 游戏包 → 导入已构建的安卓包」同时选择两个文件。 |
+
+### 用电脑导入 Switch 游戏
+
+1. 在 Windows、macOS 或 Linux 上安装导入工具。把自有游戏本体和匹配的更新、DLC 放进待扫描目录。 [电脑环境配置](docs/PREVIEW.md#电脑工具)
 2. 按指南装好电脑工具，运行 `python -m porter autoport --pair`。把生成的公开证书复制到手机，在「文件 → 添加 Switch 游戏包 → 电脑游戏目录」选择证书，核对完整 SHA‑256 指纹后配对。
 3. 用 USB 连接手机并允许调试。在电脑运行以下命令，把示例目录换成自有游戏所在的目录。
 
@@ -37,7 +49,7 @@ NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Swi
 
 4. 在手机的「电脑游戏目录」选择游戏并开始移植。等导入完成，在游戏卡片上点「开始游戏」。
 
-导入页里的 `Start-AutoPort` 指的是电脑端导入服务。公开预览版用上面的命令启动它。
+Preview 1 导入页里的 `Start-AutoPort` 指的是电脑端导入服务，用上面的命令启动它。
 
 [完整使用指南](docs/PREVIEW.md)
 
@@ -45,7 +57,7 @@ NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Swi
 
 | 项目 | 当前预览版 |
 | --- | --- |
-| Android 设备 | ARM64，Android 12 或更新版本。具体游戏的启动和表现取决于游戏版本、设备和图形驱动。 |
+| Android 设备 | 启动器要求 ARM64 和 Android 12 或更新版本。可在「设置 → GPU 驱动 → 设备图形体检」查看 Vulkan 和 BC 纹理硬件支持。 |
 | Switch | 可扫描 `.nsp`、`.xci`、`.nsz` 和 `.xcz`。需要自有游戏本体，部分游戏需要匹配的更新或额外本地数据。 |
 | Switch 2 | 在「文件 → Switch 2 游戏 → 添加到游戏库」登记 `.nup`。启动、画质设置和存档由 Swap2‑Native 管理。 |
 
@@ -54,6 +66,8 @@ NS2Andriod 是一款 Android 游戏库。用电脑和 USB 导入受支持的 Swi
 ## 常见问题
 
 **手机看不到电脑目录里的游戏？** 先解锁手机并确认已允许 USB 调试，然后在电脑执行 `python -m porter devices`。设备状态为 `device` 后，再检查证书配对、导入服务和 `--library` 指定的目录，最后在手机点「重新扫描」。
+
+**手机连上 USB，但电脑没有列出设备？** 在手机设置搜索「USB 调试」，用支持数据传输的线直连电脑，并在解锁状态下接受调试请求。如果仍然没有设备，切换 USB 用途为「文件传输」后重插。 [连接排查](docs/PREVIEW.md#常见问题)
 
 **游戏能导入，但启动失败？** 用 `python -m porter profiles` 对照已测游戏版本，并记录启动时出现的提示。导入成功表示游戏文件已入库，启动表现还取决于版本、设备和图形驱动。
 

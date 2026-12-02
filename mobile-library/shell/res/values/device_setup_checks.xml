@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_setup_android">Android %1$s (API %2$d)</string>
+    <string name="device_setup_abis">Supported Android ABIs: %1$s</string>
+    <string name="device_setup_space">Available app storage: %1$s</string>
+</resources>

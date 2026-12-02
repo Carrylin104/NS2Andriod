@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview_game_import_help">用 USB 连接手机，并在已配对的电脑上运行导入工具。如果游戏文件已在电脑上，可直接使用下方「电脑游戏目录」。</string>
+    <string name="first_run_title">首次使用</string>
+    <string name="first_run_intro">可以先检查设备图形支持，再按手里的文件选择导入方式。</string>
+    <string name="first_run_switch">通过 USB 导入 Switch 游戏</string>
+    <string name="first_run_switch_help">在电脑上准备导入工具，用 USB 连接手机，再用电脑的公开证书配对。</string>
+    <string name="first_run_other_formats">其他格式</string>
+    <string name="first_run_switch2_help">选择手机里的 .nup 文件添加到游戏库。启动时需要另行安装的 Swap2-Native。</string>
+    <string name="first_run_prepared_help">已有配套的 .nx2amodule 和 .nx2agame 时，可以同时选择这两个文件。模块须由已配对的电脑签名。</string>
+</resources>

@@ -66,6 +66,7 @@
     <string name="denied">无法读取所选文件，请重新选择。</string>
     <string name="space">存储空间不足，无法导入游戏。</string>
     <string name="no_vulkan">这台设备未报告 Vulkan 支持。</string>
+    <string name="gpu_bc_required">此游戏要求 GPU 原生支持 BC 纹理压缩，当前系统 Vulkan 驱动未报告该能力。</string>
     <string name="stopped">游戏已关闭</string>
     <string name="failed">游戏进程意外退出。</string>
     <string name="opening">正在启动游戏…</string>

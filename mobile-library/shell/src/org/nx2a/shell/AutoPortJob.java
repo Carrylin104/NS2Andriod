@@ -178,6 +178,7 @@ final class AutoPortJob {
             case "bad_package":
             case "selection_mismatch":
             case "unsupported":
+            case "gpu_bc_required":
             case "failed":
             case "space":
             case "import_failed":

@@ -27,7 +27,7 @@ FILES = ('host.nx2amodule', 'game.nx2agame')
 LIMIT = 64 << 30
 TITLE_ID = re.compile(r'01[0-9a-fA-F]{14}')
 TERMINAL = {'ready', 'installed', 'bad_package', 'selection_mismatch', 'unsupported', 'failed', 'space',
-            'import_failed', 'older', 'send_blocked'}
+            'import_failed', 'older', 'send_blocked', 'gpu_bc_required'}
 
 
 @dataclass(frozen=True)

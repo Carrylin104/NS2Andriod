@@ -17,8 +17,8 @@ SOURCE = paths.REPO / 'mobile-library' / 'shell'
 ANDROID = 'http://schemas.android.com/apk/res/android'
 PREVIEW_PACKAGE = 'org.nx2a.shell.preview'
 PREVIEW_APK = 'NS2Andriod-Preview.apk'
-PREVIEW_VERSION = '0.18.0-preview.1'
-PREVIEW_VERSION_CODE = 58
+PREVIEW_VERSION = '0.18.0-preview.2'
+PREVIEW_VERSION_CODE = 59
 PREVIEW_ASSETS = ('Manrope.ttf', 'Manrope-OFL.txt', 'Swap2-Native-LICENSE.txt')
 PREVIEW_MEDIA = frozenset({
     'drawable-nodpi/ns2_icon_foreground.png', 'drawable-nodpi/ns2_mark.png',
@@ -140,6 +140,9 @@ def prepare(tools, apk, data, slot):
     from porter.upstream import android_profile
 
     manifest = json.loads((data / 'nx2a-data.json').read_text(encoding='utf-8'))
+    requirements = manifest.get('requires', [])
+    if requirements not in ([], ['bcn']):
+        raise ValueError(f'Unsupported GPU requirements: {requirements!r}.')
     signer = tools.verify(apk)
     with zipfile.ZipFile(apk) as archive:
         if mobile.IDENTITY not in archive.namelist():
@@ -167,8 +170,6 @@ def prepare(tools, apk, data, slot):
     overlay = android_profile.load(reg['title_id']) if (profile_dir / 'android.tsv').is_file() else None
     themes[prefix + 'overlay/editor.json'] = encoded(
         overlay.overlay_table() if overlay else android_profile.default_layout())
-    if manifest.get('requires'):
-        raise ValueError(f'Additional GPU requirements need a shell capability check: {manifest["requires"]}.')
     if identity['shaders']:
         with (data / 'shaders.dmsv').open('rb') as stream:
             if stream.read(8) != b'DMSV\x02\x00\x00\x00':
@@ -201,7 +202,8 @@ def prepare(tools, apk, data, slot):
         'display': reg['display'], 'profile_digest': reg['profile_sha256'],
         'host_sha256': hashlib.sha256(native).hexdigest(), 'source_apk_sha256': sha256(apk),
         'rewriter_digest': sha256(data / 'mods' / 'build_src.sha256'),
-        'module_build_ids': _modules(data), 'gpu_features': ['vulkan'] if identity['shaders'] else [],
+        'module_build_ids': _modules(data),
+        'gpu_features': (['vulkan'] if identity['shaders'] else []) + requirements,
     }
     package = encoded({**profile, 'bytes': total, 'artifacts': descriptors})
     entry = {**profile, 'activity': f'Port{slot}', 'manifest_sha256': hashlib.sha256(package).hexdigest(),

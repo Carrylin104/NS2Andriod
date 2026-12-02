@@ -2,21 +2,72 @@
 
 首次打开时，游戏库为空。预览版可与原启动器并存，两者的游戏库、设置和存档独立。Switch 游戏由 USB 连接的电脑转换并导入，Switch 2 游戏通过另外安装的 Swap2-Native 运行。
 
+当前公开 APK 为 Preview 1。源码中的 Preview 2 候选增加了「首次使用」和游戏所需的 BC 纹理能力检查。两版均可从底栏「文件」打开导入菜单。
+
 [English quick start](#english-quick-start)
 
-## 安装与准备
+## 手机安装与兼容性
 
-1. 从发布页下载 `NS2Andriod-Preview.apk`，在 ARM64、Android 12 或以上的手机上打开安装。按系统提示授权当前安装来源。 [0.18.0 Preview 1 下载](https://github.com/Carrylin104/NS2Andriod/releases/tag/v0.18.0-preview.1)
-2. 从电脑导入 Switch 游戏需要本项目的源码、Python 3.11 或以上、JDK 17、Android SDK Platform 35、Build Tools 35.0.1、Android NDK r27c（`27.2.12479018`）、Android Platform-Tools 和 .NET 10 SDK。将 `JAVA_HOME`、`ANDROID_HOME`、`ANDROID_NDK_HOME` 指向对应的安装目录。
-3. 在源码根目录运行以下命令。把示例路径换成自己电脑上 `prod.keys` 的路径。游戏转储与密钥由你自己准备，所有转换在本机进行。
+1. 在支持 `arm64-v8a`、运行 Android 12 或以上的手机上打开 `NS2Andriod-Preview.apk`。如果系统询问是否允许安装，请对当前打开 APK 的浏览器或文件管理器授权。 [预览版下载](https://github.com/Carrylin104/NS2Andriod/releases)
+2. 打开 NS2Andriod Preview。Preview 2 候选版在空库首次启动时可显示「首次使用」，可从该页直接检查设备、配对电脑或选择导入方式。关闭后可从「关于 → 首次使用」再打开。也可以直接从底栏「文件」选择导入方式。
+3. 从「设置 → GPU 驱动 → 设备图形体检」检查 GPU、Vulkan 和 BC 纹理压缩支持。Preview 2 候选版也显示系统版本、支持的 Android ABI 和应用可用存储。
 
-   ```sh
-   python -m pip install -r requirements.txt
-   python -m porter config keys "path/to/your/prod.keys"
-   python -m porter doctor
-   ```
+用 Vulkan 的 Switch 移植版需要系统驱动提供 Vulkan。如果游戏的配置要求原生 BC 纹理，Preview 2 候选版会在电脑游戏目录中先检查手机，再决定是否可以发起移植。导入已构建模块时也会在解包前检查。带软件解码的其他移植版可能仍能运行，性能取决于游戏和手机。
 
-4. 小米 15 Pro 可在「设置」中搜索「USB 调试」。开启后，用支持传输数据的 USB 线连接电脑，解锁手机并在提示中允许这台电脑调试。运行 `python -m porter devices`，确认设备状态为 `device`。
+只使用 Switch 2 游戏库时，可直接按「添加 Switch 2 游戏」操作。通过电脑从 Switch 原包构建时，再配置以下工具。
+
+## 电脑工具
+
+从同一发布条目下载并解压 **Source code (zip)**，或用 Git 检出该发布的标签，再在源码根目录打开终端。安装 Python 3.11 或更新版本、JDK 17 和 Android SDK Command-line Tools。下列示例假设 `sdkmanager` 位于 SDK 内的 `cmdline-tools/latest/bin`，请按实际安装位置调整路径。也可在 Android Studio 的 SDK Manager 安装同样的 SDK 组件。 [Android SDK Command-line Tools](https://developer.android.com/studio#command-line-tools-only)
+
+### Windows PowerShell
+
+```powershell
+$env:JAVA_HOME = 'C:\path\to\jdk-17'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:ANDROID_NDK_HOME = Join-Path $env:ANDROID_HOME 'ndk\27.2.12479018'
+$sdkManager = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
+& $sdkManager "--sdk_root=$env:ANDROID_HOME" --licenses
+& $sdkManager "--sdk_root=$env:ANDROID_HOME" 'platforms;android-35' 'build-tools;35.0.1' 'ndk;27.2.12479018' 'platform-tools'
+py -3 -m venv .venv
+$env:Path = "$(Join-Path (Get-Location).Path '.venv\Scripts');$env:Path"
+python --version
+```
+
+将 `JAVA_HOME` 改为本机 JDK 路径。若 Python 未安装 `py` 启动器，用 `python -m venv .venv`。`python --version` 应显示 3.11 或以上。
+
+### macOS 与 Linux
+
+以下命令使用 Bash 或 Zsh。macOS 常用 `~/Library/Android/sdk`。Linux 示例为 `~/Android/Sdk`，请改为安装 SDK 的实际位置。`JAVA_HOME` 指向 JDK 17 的安装目录，可在 macOS 上用 `/usr/libexec/java_home -v 17` 查询。
+
+```sh
+export JAVA_HOME="/path/to/jdk-17"
+export ANDROID_HOME="$HOME/Android/Sdk"
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+sdk_manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+"$sdk_manager" --sdk_root="$ANDROID_HOME" --licenses
+"$sdk_manager" --sdk_root="$ANDROID_HOME" 'platforms;android-35' 'build-tools;35.0.1' 'ndk;27.2.12479018' 'platform-tools'
+python3 -m venv .venv
+. .venv/bin/activate
+python --version
+```
+
+如果 Linux 发行版将 `venv` 拆成独立软件包，请安装对应 Python 版本的 `venv` 包。后续命令在同一终端执行，或重新启用环境并设置上述变量。
+
+如果 SDK 目录已经装有多个版本，构建工具会选择目录里最新的 Platform 和 Build Tools。复现 CI 环境时，可用单独的 SDK 目录，只安装上述版本。
+
+### 准备 Switch 导入工具
+
+导入 Switch 原包还需要 .NET 10 **SDK** 和本项目的 Python 依赖。在源码根目录运行以下命令。已安装 .NET 10 SDK 时，可跳过工具下载命令。`prod.keys` 的示例路径应改为你本机保存的文件。游戏转储和密钥由你自己准备，构建在本机完成。
+
+```sh
+python -m pip install -r requirements.txt
+python -m porter tools --download --only dotnet
+python -m porter config keys "path/to/your/prod.keys"
+python -m porter doctor
+```
+
+在手机设置中搜索「USB 调试」。搜索不到时，先按手机厂商的方式开启「开发者选项」，再开启 USB 调试。用支持数据传输的线连接，解锁手机并确认调试授权。运行 `python -m porter devices`，确认目标设备的状态为 `device`。
 
 ## 配对电脑
 
@@ -86,16 +137,23 @@ python -m porter saves export "path/to/backups" --package "your.port.package"
 
 | 提示或现象 | 处理方法 |
 | --- | --- |
-| 电脑没有检测到手机，或显示 `unauthorized` | 解锁手机，确认 USB 调试和数据连接。接受调试提示后，再运行 `python -m porter devices`。同时连接多台设备时，可给自动导入命令加 `--device "序列号"`。 |
+| 拿到 APK 后无法安装 | 检查手机为 ARM64 并运行 Android 12 或以上。查看系统安装提示。用同一来源的签名版本覆盖安装，换签名前先导出存档。 |
+| 只充电或列表显示 `no device` | 换支持传输数据的 USB 线和电脑接口，解锁手机并开启 USB 调试。若系统提供 USB 用途选择，可试「文件传输」。Windows 若在设备管理器里显示未识别设备，请按手机厂商说明安装对应的 ADB 驱动。 |
+| 显示 `unauthorized` 或 `offline` | `unauthorized` 时在解锁的手机上确认 USB 调试授权。`offline` 时重新插线并等待设备重新出现。每次都用 `python -m porter devices` 核对，状态变为 `device` 后再导入。 |
+| Linux 识别 USB 但提示 `no permissions` | 用 `"$ANDROID_HOME/platform-tools/adb" devices -l` 查看 ADB 原始提示。按发行版的 ADB 指南为当前用户配置 USB 设备访问规则，重新插线后再检查状态。 |
+| 同时连接多台设备 | 给自动导入命令加 `--device "序列号"`，使用 `python -m porter devices` 本地显示的目标序列号。 |
 | 手机一直等待扫描 | 打开「电脑游戏目录」确认已配对，检查 USB 导入终端是否仍在运行，核对命令中的 `--package org.nx2a.shell.preview` 和 `--library` 路径，然后点「重新扫描」。 |
+| 电脑端提示缺少 SDK、NDK 或 .NET | 检查终端的 `JAVA_HOME`、`ANDROID_HOME`、`ANDROID_NDK_HOME` 和上面的组件版本。用 `python -m porter doctor` 核对 NDK 与 .NET 10 SDK。若工具使用了以前保存的 NDK，可用 `python -m porter config ndk "path/to/ndk/27.2.12479018"` 更新路径。 |
 | 缺少本体、没有安卓移植配置 | 确认包含完整游戏本体，更新和 DLC 属于同一游戏。运行 `python -m porter profiles` 查看游戏配置状态和已测版本。 |
 | 正在等待电脑配置密钥 | 运行 `python -m porter config keys "path/to/your/prod.keys"` 设置路径，再用 `python -m porter doctor` 检查。 |
 | 提示模块损坏或签名不同 | 核对配对指纹与导出电脑一致，重新导入该电脑生成的配套模块和游戏数据。 |
 | 构建、传输或导入中断 | 先检查电脑、手机的剩余存储及 USB 连接，在「导入任务中心」使用「复用已有文件重试」。构建失败的细节可在电脑端窗口查看。 |
+| 不显示 Vulkan、缺少 BC 或游戏黑屏 | 查看「设备图形体检」，再到对应游戏的「选项 → 启动诊断」看失败阶段。体检反映系统驱动的能力，实际支持因移植版而异。 |
+| Switch 2 点开始后没有打开 | 确认已安装支持直接打开游戏的 Swap2-Native，按引擎提示开启文件权限。在引擎的游戏库中打开同一 `.nup`，核对是否能正常读取。 |
 
 ## 从源码构建 APK
 
-完成前面的电脑开发工具配置后，在源码根目录运行以下命令。构建产物为 `dist/preview/NS2Andriod-Preview.apk`。生成空启动器 APK 无需提供游戏文件和游戏密钥。
+完成「电脑工具」中对应系统的 SDK 配置后，在源码根目录运行以下命令。构建产物为 `dist/preview/NS2Andriod-Preview.apk`。空启动器构建只需要 Python、JDK、Android SDK 与 NDK。Switch 导入工具的 Python 依赖、.NET SDK、游戏与密钥可按需另行设置。
 
 ```sh
 python -m porter shell --preview --out dist/preview
@@ -105,19 +163,24 @@ python -m porter shell --preview --out dist/preview
 
 ## English quick start
 
-The Preview is a separate app with an empty library. It ships without game packages, saves, or private keys. Install the release APK on an ARM64 device running Android 12 or later. To build the APK yourself, install Python 3.11+, JDK 17, Android SDK Platform 35, Build Tools 35.0.1 and NDK r27c. Set `JAVA_HOME`, `ANDROID_HOME` and `ANDROID_NDK_HOME` and run `python -m porter shell --preview --out dist/preview`.
+Install the release APK on a device that supports `arm64-v8a` and runs Android 12 or later. The Preview starts with an empty library and uses its own application data. The published APK is Preview 1. In the Preview 2 source candidate, **Getting started** opens import and device checks, and you can reopen it from **About**. Both versions provide the import paths under **Files**.
 
-For Switch import, also install Android platform-tools and the .NET 10 SDK. With your own game dumps and locally supplied keys, run these commands in the checkout:
+**Settings → GPU drivers → Device graphics check** reports your GPU, Vulkan and BC texture compression support. The Preview 2 candidate also reports your Android version and available app storage. It blocks games that explicitly require hardware BC if the system Vulkan driver does not report the feature. Other ports may provide software decoding.
+
+Use the [Windows PowerShell](#windows-powershell) or [macOS/Linux](#macos-与-linux) commands above to set up Python 3.11+, JDK 17, Android SDK Platform 35, Build Tools 35.0.1, Android Platform-Tools and NDK r27c. To build an empty APK, run `python -m porter shell --preview --out dist/preview`.
+
+For Switch imports, also install the .NET 10 SDK and Python dependencies. Run these commands in the checkout, skipping the download if you already have the SDK. Set `prod.keys` to the file you prepared locally.
 
 ```sh
 python -m pip install -r requirements.txt
+python -m porter tools --download --only dotnet
 python -m porter config keys "path/to/your/prod.keys"
 python -m porter doctor
 python -m porter autoport --pair
 ```
 
 1. Copy `NS2Andriod-computer.cer` to the phone. Open **Files → Add Switch package → PC game library** and tap **Select computer certificate**. Compare the entire SHA-256 fingerprint with your terminal before tapping **Trust this computer**.
-2. Connect via USB and authorize debugging. Run `python -m porter autoport --package org.nx2a.shell.preview --library "path/to/your/game-directory"`. In the computer directory on the phone, select a supported game, begin the import, and wait for validation before launching it from the library.
+2. Connect via USB and authorize debugging. Use `python -m porter devices` and verify the phone reports `device`. Run `python -m porter autoport --package org.nx2a.shell.preview --library "path/to/your/game-directory"`. In **PC game library** on the phone, select a supported game, begin the import, and wait for validation before launching it from the library.
 3. For a local Switch game, use **Options → Save data → Export save** in the original app to save a `.nx2asave` file. Import the same game into Preview, then use **Options → Save data → Import save** to restore it.
 4. For Switch 2, install Swap2-Native separately. Use **Files → Switch 2 games → Add to game library** to register a `.nup`. Swap2-Native runs the game and manages its saves.
 

@@ -14,9 +14,11 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -39,7 +41,7 @@ final class RuntimeStore {
         final String title, name, version, activity, hash, artifactsHash, gameVersion, buildId, hostHash;
         final InstalledPorts.Port port;
         File module;
-        final boolean vulkan, fpsCounterOptions;
+        final boolean vulkan, bcRequired, fpsCounterOptions;
         final long dataBytes;
         final long cheatStart, cheatEnd;
         Game(JSONObject record) throws JSONException {
@@ -60,8 +62,15 @@ final class RuntimeStore {
             cheatEnd = cheatRange == null ? 0 : cheatRange.optLong(1);
             dataBytes = record.optLong("data_bytes");
             JSONArray gpu = record.getJSONArray("gpu_features");
-            vulkan = gpu.length() == 1 && "vulkan".equals(gpu.getString(0));
-            if (gpu.length() > 0 && !vulkan) throw new JSONException("Unsupported GPU requirements");
+            Set<String> requirements = new HashSet<>();
+            for (int i = 0; i < gpu.length(); i++) {
+                String feature = gpu.getString(i);
+                if ((!feature.equals("vulkan") && !feature.equals("bcn")) || !requirements.add(feature)) {
+                    throw new JSONException("Unsupported GPU requirements");
+                }
+            }
+            vulkan = requirements.contains("vulkan");
+            bcRequired = requirements.contains("bcn");
             fpsCounterOptions = vulkan && record.optBoolean("fps_counter_options");
         }
 
@@ -71,7 +80,7 @@ final class RuntimeStore {
             name = port.name;
             version = port.version;
             activity = hash = artifactsHash = gameVersion = buildId = hostHash = "";
-            vulkan = fpsCounterOptions = false;
+            vulkan = bcRequired = fpsCounterOptions = false;
             dataBytes = cheatStart = cheatEnd = 0;
         }
     }
@@ -111,7 +120,14 @@ final class RuntimeStore {
     }
 
     boolean canRun(Game game) {
-        return !game.vulkan || context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL);
+        return playbackBlock(game) == 0;
+    }
+
+    int playbackBlock(Game game) {
+        if (game.vulkan && !context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL)) {
+            return R.string.no_vulkan;
+        }
+        return game.bcRequired && !DeviceGraphics.inspect().bc ? R.string.gpu_bc_required : 0;
     }
 
     File data(Game game) {
