@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_step_number">%1$d. %2$s</string>
+    <string name="guide_raw_intro">This workflow builds supported original Switch packages on a computer. The files named Example in the screenshots are for illustration. Select your own game packages.</string>
+    <string name="guide_prepared_title">Import built Android games</string>
+    <string name="guide_prepared_intro">Have the matching .nx2amodule and .nx2agame for the same game version ready. If the runtime module is already registered, select the data package by itself. Red outlines mark the controls in each screenshot.</string>
+    <string name="guide_step_files">Tap Files at the bottom of the library.</string>
+    <string name="guide_step_switch_menu">Tap Add Switch package in Files.</string>
+    <string name="guide_step_switch_base">Open the base game picker.</string>
+    <string name="guide_pick_nsp">Select the base game file</string>
+    <string name="guide_step_pick_base">Open the folder that holds the game package and tap the base game file. Keep updates and DLC for the next step.</string>
+    <string name="guide_step_update">Use this option if you have a matching update or DLC. Skip to Port to this phone for a base game by itself.</string>
+    <string name="guide_pick_optional">Choose an update or DLC</string>
+    <string name="guide_step_pick_update">Tap the update or DLC that matches the base game. To choose several, long-press the first file and select the others as shown in Import built Android games.</string>
+    <string name="guide_step_switch_build">Connect the phone by USB and allow USB debugging. Run Start-AutoPort.cmd on the computer, then tap Port to this phone.</string>
+    <string name="guide_step_progress">Open Files → Import task center to check the build and transfer. When it finishes, return to the library to play.</string>
+    <string name="guide_step_prepared_menu">Tap Import built Android packages to open the system file picker.</string>
+    <string name="guide_hold_module">Long-press the runtime module</string>
+    <string name="guide_step_hold_module">Long-press the .nx2amodule file to turn on multiple selection.</string>
+    <string name="guide_pick_data">Select the matching data package</string>
+    <string name="guide_step_pick_data">Tap the .nx2agame for the same version to add it to the selection.</string>
+    <string name="guide_confirm_file">Confirm your selection</string>
+    <string name="guide_step_confirm_prepared">Check that both files are selected, then tap Select at the top of the picker to import them.</string>
+    <string name="guide_step_switch2_menu">Tap Switch 2 games in the Files menu.</string>
+    <string name="guide_step_register">Tap Add to game library to open the system file picker.</string>
+    <string name="guide_pick_nup">Select the .nup file</string>
+    <string name="guide_step_pick_nup">Open the folder that holds the game and tap the file with a lowercase .nup extension. The screenshot shows Switch2/Games in internal storage.</string>
+    <string name="guide_back_library">Return to the game library</string>
+    <string name="guide_step_back_library">Once the game is added, use Back at the top left to return to the library.</string>
+    <string name="guide_select_card">Select the game card</string>
+    <string name="guide_step_select_card">Tap the new Switch 2 card in the library. The featured card then shows the game and its version.</string>
+</resources>

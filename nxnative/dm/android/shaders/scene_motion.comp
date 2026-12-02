@@ -1,0 +1,27 @@
+#version 450
+
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(binding = 0) uniform sampler2D scene_depth;
+layout(binding = 4, rgba16f) uniform writeonly image2D motion;
+layout(binding = 5, rgba16f) uniform writeonly image2D reversed_depth;
+layout(push_constant) uniform Params {
+    mat4 current_to_previous;
+    ivec2 size;
+    int reset;
+} p;
+
+void main() {
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(pixel, p.size))) return;
+    float depth = texelFetch(scene_depth, pixel, 0).x;
+    vec2 uv = (vec2(pixel) + 0.5) / vec2(p.size);
+    vec4 clip = vec4(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 2.0 * depth - 1.0, 1.0);
+    vec4 previous = clip * p.current_to_previous;
+    vec2 velocity = vec2(0.0);
+    if (p.reset == 0 && previous.w > 1e-6) {
+        vec2 previous_uv = vec2(0.5, -0.5) * previous.xy / previous.w + 0.5;
+        velocity = clamp((previous_uv - uv) * vec2(p.size), vec2(-32768), vec2(32768));
+    }
+    imageStore(motion, pixel, vec4(velocity, 0.0, 1.0));
+    imageStore(reversed_depth, pixel, vec4(1.0 - depth, 0.0, 0.0, 1.0));
+}

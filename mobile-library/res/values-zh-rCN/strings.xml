@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NX2Apple 游戏库</string>
+    <string name="library_title">游戏库</string>
+    <string name="import_game">导入游戏</string>
+    <string name="empty">导入电脑生成的游戏登记文件。</string>
+    <string name="play">启动</string>
+    <string name="remove">移除</string>
+    <string name="remove_title">从游戏库移除 %1$s？</string>
+    <string name="remove_body">游戏应用与存档会保留在这台设备上。</string>
+    <string name="checking">正在检查安装状态…</string>
+    <string name="ready">可以启动</string>
+    <string name="not_installed">请从电脑安装支持游戏库的游戏 APK。</string>
+    <string name="signer_mismatch">设备上的 APK 签名与登记文件不一致。</string>
+    <string name="version_mismatch">设备上的构建版本与登记不一致。请导入对应登记或安装匹配的 APK。</string>
+    <string name="missing_data">游戏数据不完整。请从电脑传输匹配的数据包。</string>
+    <string name="wrong_data">请传输与登记文件中游戏版本匹配的数据包。</string>
+    <string name="status_unavailable">暂时无法检查游戏数据。请确认登记对应的 APK，再重新打开游戏库。</string>
+    <string name="launch_failed">无法启动游戏，请检查游戏应用是否已启用。</string>
+    <string name="bad_import">无法读取游戏登记文件。</string>
+    <string name="bad_store">无法保存游戏库。</string>
+    <string name="wrong_title">这个包名已登记到另一款游戏。</string>
+    <string name="metadata">版本 %1$s / 构建 %2$d</string>
+</resources>

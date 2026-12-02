@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_pad_open_detail">Tap Controllers in the game library bottom bar, or Controls in landscape. If you use a USB controller, plug it in and check the Connected controllers list.</string>
+    <string name="guide_pad_pair_detail">Put your controller in pairing mode and tap Pair a Bluetooth controller. In Android Bluetooth settings, select the controller by name and confirm pairing. Return to NS2Andriod and check that it appears in the connected list.</string>
+    <string name="guide_pad_test_detail">Open Button test after connecting. If several controllers are connected, press a button on the one you want to test. Press the buttons and D-pad, then move the sticks and triggers to check the readouts.</string>
+    <string name="guide_pad_mapping_detail">Return to Controllers and open Button mapping. This page edits the default mapping used by games that use the default profile.</string>
+    <string name="guide_pad_profile_detail">To keep a separate mapping, open Mapping profile and choose Profile 1, 2, or 3 before editing the buttons.</string>
+    <string name="guide_pad_choose_button">Choose a button to remap</string>
+    <string name="guide_pad_button_detail">Tap the row for the button you want to change, such as A.</string>
+    <string name="guide_pad_choose_output">Choose the output button</string>
+    <string name="guide_pad_output_detail">Tap the button the game should receive. The screenshot shows B as the output for A.</string>
+    <string name="guide_pad_save_detail">Tap Save settings at the bottom of the mapping page. For a game that supports its own mapping, open Game settings, then Controls and Button mapping. Choose the saved profile and tap Save settings there too.</string>
+</resources>

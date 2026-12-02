@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_game_per_title">按游戏</string>
+    <string name="s2_game_general">通用</string>
+    <string name="s2_game_graphics">画面</string>
+    <string name="s2_game_audio">音频</string>
+    <string name="s2_game_preparation">准备</string>
+    <string name="s2_game_image">画面效果</string>
+    <string name="s2_game_graphics_details">配置与语言</string>
+    <string name="s2_game_frames">帧</string>
+    <string name="fps_monitor">帧率监测</string>
+    <string name="fps_monitor_number">帧率数字</string>
+    <string name="fps_monitor_temperatures">设备温度</string>
+    <string name="fps_monitor_graph">原始帧时间曲线</string>
+    <string name="fps_monitor_help">设置在下次启动游戏时生效。FPS 统计原始帧，开启插帧后，OUT 统计提交的总帧数，包含插入的帧。</string>
+    <string name="fps_monitor_position">显示位置</string>
+    <string-array name="fps_monitor_positions">
+        <item>左上</item><item>右上</item><item>左下</item><item>右下</item>
+    </string-array>
+    <string name="fps_monitor_size">字号</string>
+    <string-array name="fps_monitor_sizes">
+        <item>小</item><item>标准</item><item>大</item><item>特大</item>
+    </string-array>
+    <string name="s2_game_audio_phone">游戏声音使用手机的媒体音量。</string>
+    <string name="s2_game_pack_state">游戏包状态</string>
+    <string name="s2_game_shaders_ready">着色器库已就绪</string>
+    <string name="s2_game_pack_unconfirmed">已安装独立移植版，暂时无法确认其游戏数据。</string>
+    <string name="s2_game_controls_unavailable">这款独立移植版在游戏内管理操作设置。</string>
+    <string name="s2_game_restore">恢复此游戏的画面默认值</string>
+    <string name="s2_game_restore_explanation">使用游戏包提供的画面和显示默认值，保留已导入的游戏、存档、模组和手柄设置。</string>
+</resources>

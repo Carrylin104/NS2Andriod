@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_step_save_options">Save in the game and exit to the library. Select a game that supports save management, then tap the ⋯ button on its card to open Options.</string>
+    <string name="guide_step_save_timeline">Open Options → Restore save backup for the same game to view its Save timeline. It only lists the backups at this stage.</string>
+    <string name="guide_select_backup">Choose a backup date</string>
+    <string name="guide_step_select_backup">Under Available backups, check the dates and sizes, then tap the backup you want. The list shows backups for the selected game.</string>
+    <string name="guide_confirm_backup">Review and confirm the restore</string>
+    <string name="guide_step_confirm_backup">Check the backup date on the confirmation screen and tap Restore save backup. The library backs up your current progress before restoring the selected backup. Tap Cancel if you chose the wrong date.</string>
+    <string name="guide_step_save_auto">You can turn on automatic save backups in Save timeline. The launcher keeps a copy of your current progress before starting a supported game.</string>
+</resources>

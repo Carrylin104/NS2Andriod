@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_quick_start">Quick start</string>
+    <string name="guide_switch">Import Switch games</string>
+    <string name="guide_switch2">Play Switch 2 games</string>
+    <string name="guide_graphics">Graphics and frame rate</string>
+    <string name="guide_input">Controllers and touch</string>
+    <string name="guide_saves">Back up and restore saves</string>
+    <string name="guide_problems">Troubleshooting</string>
+
+    <string name="guide_pick_import">Find the right import option</string>
+    <string name="guide_import_summary">For ready-to-import .nx2amodule or .nx2agame files, open Files → Import built Android packages. To build a game from an original Switch package, open Files → Add Switch package and use a computer.</string>
+    <string name="guide_switch2_summary">For a Switch 2 .nup file, open Files → Switch 2 games. After you add the game, the launcher opens it in Swap2-Native.</string>
+    <string name="guide_start_game">Start from the library</string>
+    <string name="guide_start_steps">Select a game card and tap Play. Open Game settings to adjust graphics or controls. Tap the ⋯ button for more options.</string>
+    <string name="guide_appearance">Change the theme or orientation</string>
+    <string name="guide_appearance_steps">Open Settings → Interface. Under Launcher theme, choose Light, Dark or System. Under Screen orientation, choose Landscape, Portrait or System.</string>
+
+    <string name="guide_prepared_folder">For repeated imports, choose an auto-import folder under Files, then put the prepared files there. The launcher can detect original Switch packages in this folder, and those still need to be built.</string>
+
+    <string name="guide_engine">Set up Swap2-Native</string>
+    <string name="guide_engine_steps">On Android 13 or later, install a version of Swap2-Native that can open games directly. When you first use the engine, follow its prompts to grant file access.</string>
+    <string name="guide_nup_permissions">Tap Play to open Swap2-Native. If Android asks for permission to open it, choose Allow this time. The engine may need to prepare game data and shaders on the first launch.</string>
+    <string name="guide_nup_cover">Open Options → Choose cover image on the Switch 2 card and select an image from your device. The version appears on the featured card when you select the game.</string>
+
+    <string name="guide_graphics_steps">In a supported game, open Game settings → Graphics to adjust the 3D render scale, aspect ratio and scaling filter. Some games also offer sharpening, FXAA and performance presets.</string>
+    <string name="guide_graphics_tune">If an outdoor scene stutters, try a lower render scale and use the same save to compare the frame rate and picture. For jagged edges, try FXAA and adjust sharpening to taste. Available options depend on the game and runtime.</string>
+    <string name="guide_fps_steps">If the game offers Frame-rate monitor, enable it under Game settings → Graphics → Frames, then relaunch the game. The frame rate limit sets a maximum. Actual performance depends on the scene and device.</string>
+    <string name="guide_fps_numbers">FPS counts frames rendered by the game. With frame generation enabled, OUT includes generated frames in the display output. Use FPS to compare rendering performance.</string>
+
+    <string name="guide_controller_steps">Tap Controllers in portrait or Controls in landscape. Use Pair a Bluetooth controller to open system pairing, or plug in a USB controller. After connecting, use the input test to check buttons, the D-pad, sticks and triggers.</string>
+    <string name="guide_mapping_steps">Open Button mapping, choose or edit a profile, then tap Save settings. For supported games, you can also open per-game mappings from Game settings.</string>
+    <string name="guide_touch_steps">For a supported game, open the touch layout editor from Game settings. Adjust Switch 2 touch and controller settings in Swap2-Native.</string>
+
+    <string name="guide_save_backup">Save your progress in the game first and return to the library. Select a game that supports save management, then open Options → Back up save.</string>
+    <string name="guide_save_restore">Open Options → Restore save backup for the same game and pick a backup by date. The launcher backs up your current progress before restoring.</string>
+    <string name="guide_save_move">For local games, use Options → Export save to keep an .nx2asave file. To move your progress to another device, select the same game and use Import save.</string>
+    <string name="guide_switch2_saves">Swap2-Native manages Switch 2 saves. Keep a copy of those saves before moving to another device.</string>
+
+    <string name="guide_game_missing">Game missing from the library</string>
+    <string name="guide_game_missing_steps">Check Files → Import task center to see whether the task finished. A prepared Android game needs both a compatible runtime module and its data. If you removed a game from the list, look for it under Removed games in Files.</string>
+    <string name="guide_diagnostics_steps">If a game fails to start, open Options → Launch diagnostics to see the failing stage or export a report. If Retry in compatibility mode appears, you can try it from there.</string>
+    <string name="guide_game_cleanup">Hide a game or clean up its data</string>
+    <string name="guide_game_cleanup_steps">Use Options → Remove from list to hide a game. To free phone storage for a supported local game, use Delete game in Game settings. Export a save backup before cleaning up if you want a separate copy.</string>
+</resources>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LibraryTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launcher_light_background</item>
+        <item name="android:colorAccent">@color/launcher_light_accent</item>
+        <item name="android:statusBarColor">@color/launcher_light_background</item>
+        <item name="android:navigationBarColor">@color/launcher_light_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:alertDialogTheme">@style/LightPanelTheme</item>
+        <item name="launcherBackground">@color/launcher_light_background</item>
+        <item name="launcherSurface">#FFFFFF</item>
+        <item name="launcherOutline">#DCE5F0</item>
+        <item name="launcherText">#102A43</item>
+        <item name="launcherMuted">#526782</item>
+        <item name="launcherAccent">@color/launcher_light_accent</item>
+        <item name="launcherOnAccent">#FFFFFF</item>
+        <item name="launcherSelection">#ECE9FF</item>
+        <item name="launcherRipple">#1F533AF1</item>
+        <item name="launcherDestructive">#AE2749</item>
+    </style>
+    <style name="DarkLibraryTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/launcher_dark_background</item>
+        <item name="android:colorAccent">@color/launcher_dark_accent</item>
+        <item name="android:statusBarColor">@color/launcher_dark_background</item>
+        <item name="android:navigationBarColor">@color/launcher_dark_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:alertDialogTheme">@style/PanelTheme</item>
+        <item name="launcherBackground">@color/launcher_dark_background</item>
+        <item name="launcherSurface">#19263C</item>
+        <item name="launcherOutline">#344562</item>
+        <item name="launcherText">#F1F5FD</item>
+        <item name="launcherMuted">#B2C1D8</item>
+        <item name="launcherAccent">@color/launcher_dark_accent</item>
+        <item name="launcherOnAccent">#19123B</item>
+        <item name="launcherSelection">#30305C</item>
+        <item name="launcherRipple">#29B9AEFF</item>
+        <item name="launcherDestructive">#FFA4B6</item>
+    </style>
+    <style name="GameTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:alertDialogTheme">@style/PanelTheme</item>
+    </style>
+    <style name="PanelTheme" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/launcher_dark_accent</item>
+        <item name="android:windowAnimationStyle">@style/PanelMotion</item>
+    </style>
+    <style name="LightPanelTheme" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/launcher_light_accent</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowAnimationStyle">@style/PanelMotion</item>
+    </style>
+    <style name="TouchEditorTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:colorAccent">@color/launcher_dark_accent</item>
+        <item name="android:windowAnimationStyle">@style/PanelMotion</item>
+    </style>
+    <style name="PanelMotion">
+        <item name="android:windowEnterAnimation">@anim/panel_appear</item>
+        <item name="android:windowExitAnimation">@anim/panel_disappear</item>
+    </style>
+</resources>

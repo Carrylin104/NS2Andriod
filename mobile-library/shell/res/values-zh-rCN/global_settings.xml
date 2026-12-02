@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_global_interface">界面</string>
+    <string name="s2_global_audio">音频</string>
+    <string name="s2_global_performance">性能</string>
+    <string name="s2_global_drivers">GPU 驱动</string>
+    <string name="s2_global_storage">存储空间</string>
+    <string name="s2_global_opening">开场动画</string>
+    <string name="s2_global_motion">减少动态效果</string>
+    <string name="s2_global_nintendo">启动器使用任天堂按键布局</string>
+    <string name="s2_global_sounds">界面音效</string>
+    <string name="s2_global_volume">界面音量</string>
+    <string name="s2_global_volume_percent">%1$d%%</string>
+    <string name="s2_global_language">应用语言</string>
+    <string name="s2_global_saved_auto">更改会自动保存。</string>
+    <string name="s2_global_game_audio">游戏音频</string>
+    <string name="s2_global_follow_touch">跟随 Android 的触摸提示音</string>
+    <string name="s2_global_test_sound">测试音效</string>
+    <string name="s2_global_audio_on">声音开启 · 媒体音量 %1$d%%</string>
+    <string name="s2_global_audio_tested">已播放测试音效 · 媒体音量 %1$d%%</string>
+    <string name="s2_global_audio_off">界面音效已关闭。</string>
+    <string name="s2_global_audio_zero">界面音量为零。</string>
+    <string name="s2_global_audio_silent">手机处于静音或振动模式。</string>
+    <string name="s2_global_audio_dnd">勿扰模式已开启。</string>
+    <string name="s2_global_audio_touch">Android 的触摸提示音已关闭。</string>
+    <string name="s2_global_audio_media">媒体音量已静音。</string>
+    <string name="s2_global_audio_unavailable">启动器未能播放测试音效。</string>
+    <string name="s2_global_overlay_local">在 NS2Andriod 内运行的游戏下次启动时生效。</string>
+    <string name="s2_global_readiness">就绪检查</string>
+    <string name="s2_global_readiness_count">游戏库中 %2$d 款游戏有 %1$d 款可以启动。</string>
+    <string name="s2_global_storage_usage">存储用量</string>
+    <string name="s2_global_storage_refresh">重新计算</string>
+    <string name="s2_global_storage_by_game">按游戏</string>
+    <string name="s2_global_storage_checking">正在计算应用数据大小…</string>
+    <string name="s2_global_storage_total">应用数据 %1$s\n可用空间 %2$s</string>
+    <string name="s2_global_storage_unavailable">暂时无法读取应用存储用量。</string>
+    <string name="s2_global_guide">使用教程</string>
+    <string name="s2_global_folders">文件夹</string>
+    <string name="s2_global_folder_unset">尚未选择文件夹。</string>
+    <string name="s2_global_folder_transfer">传输文件夹</string>
+    <string name="s2_global_latest_log">最近游戏诊断</string>
+    <string name="s2_global_license">开源许可</string>
+    <string-array name="s2_global_themes"><item>白色</item><item>深色</item><item>跟随系统</item></string-array>
+    <string-array name="s2_global_languages"><item>跟随手机</item><item>English</item><item>简体中文</item></string-array>
+</resources>

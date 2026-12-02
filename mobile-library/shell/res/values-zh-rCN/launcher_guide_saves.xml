@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_step_save_options">先在游戏内存档并退出。回到游戏库选中支持存档管理的游戏，再点卡片上的「⋯」打开「选项」。</string>
+    <string name="guide_step_save_timeline">在同一款游戏的「选项」里点「恢复存档备份」，打开「存档时间线」。进入时间线时不会恢复存档。</string>
+    <string name="guide_select_backup">选择备份日期</string>
+    <string name="guide_step_select_backup">在「可用备份」中核对日期和大小，点你想恢复的那一条。同一款游戏的备份才会列在这里。</string>
+    <string name="guide_confirm_backup">核对并确认恢复</string>
+    <string name="guide_step_confirm_backup">核对确认页的备份时间，确定后点红框里的「恢复存档备份」。游戏库会先备份当前进度，再载入所选备份。选错日期可以点「取消」。</string>
+    <string name="guide_step_save_auto">可在「存档时间线」打开「自动备份存档」。对支持的游戏，它会在启动前保留一份当前进度。</string>
+</resources>

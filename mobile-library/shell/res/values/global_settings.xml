@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_global_interface">Interface</string>
+    <string name="s2_global_audio">Audio</string>
+    <string name="s2_global_performance">Performance</string>
+    <string name="s2_global_drivers">GPU drivers</string>
+    <string name="s2_global_storage">Storage</string>
+    <string name="s2_global_opening">Opening animation</string>
+    <string name="s2_global_motion">Reduce motion</string>
+    <string name="s2_global_nintendo">Nintendo button layout in launcher</string>
+    <string name="s2_global_sounds">Interface sounds</string>
+    <string name="s2_global_volume">Interface volume</string>
+    <string name="s2_global_volume_percent">%1$d%%</string>
+    <string name="s2_global_language">App language</string>
+    <string name="s2_global_saved_auto">Changes are saved automatically.</string>
+    <string name="s2_global_game_audio">Game audio</string>
+    <string name="s2_global_follow_touch">Follow Android touch sounds</string>
+    <string name="s2_global_test_sound">Test sound</string>
+    <string name="s2_global_audio_on">Sound on · Media volume %1$d%%</string>
+    <string name="s2_global_audio_tested">Test sound played · Media volume %1$d%%</string>
+    <string name="s2_global_audio_off">Interface sounds are off.</string>
+    <string name="s2_global_audio_zero">Interface volume is zero.</string>
+    <string name="s2_global_audio_silent">The phone is in silent or vibrate mode.</string>
+    <string name="s2_global_audio_dnd">Do Not Disturb is on.</string>
+    <string name="s2_global_audio_touch">Android touch sounds are off.</string>
+    <string name="s2_global_audio_media">Media volume is muted.</string>
+    <string name="s2_global_audio_unavailable">The launcher could not play the test sound.</string>
+    <string name="s2_global_overlay_local">Applies on the next launch for games running in NS2Andriod.</string>
+    <string name="s2_global_readiness">Readiness check</string>
+    <string name="s2_global_readiness_count">%1$d of %2$d library games are ready to start.</string>
+    <string name="s2_global_storage_usage">Storage usage</string>
+    <string name="s2_global_storage_refresh">Recalculate</string>
+    <string name="s2_global_storage_by_game">By game</string>
+    <string name="s2_global_storage_checking">Calculating app data size…</string>
+    <string name="s2_global_storage_total">App data %1$s\nFree space %2$s</string>
+    <string name="s2_global_storage_unavailable">App storage usage is unavailable.</string>
+    <string name="s2_global_guide">User guide</string>
+    <string name="s2_global_folders">Folders</string>
+    <string name="s2_global_folder_unset">No folder selected.</string>
+    <string name="s2_global_folder_transfer">Transfer folder</string>
+    <string name="s2_global_latest_log">Latest game diagnostics</string>
+    <string name="s2_global_license">Open-source license</string>
+    <string-array name="s2_global_themes"><item>Light</item><item>Dark</item><item>Follow system</item></string-array>
+    <string-array name="s2_global_languages"><item>Phone language</item><item>English</item><item>简体中文</item></string-array>
+</resources>

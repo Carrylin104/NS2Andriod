@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NX2Apple Game Library</string>
+    <string name="library_title">Game library</string>
+    <string name="import_game">Import game</string>
+    <string name="empty">Import a game registration file made on your computer.</string>
+    <string name="play">Play</string>
+    <string name="remove">Remove</string>
+    <string name="remove_title">Remove %1$s from the library?</string>
+    <string name="remove_body">The game app and its saves stay on this device.</string>
+    <string name="checking">Checking installation…</string>
+    <string name="ready">Ready to play</string>
+    <string name="not_installed">Install the library-compatible game APK from your computer.</string>
+    <string name="signer_mismatch">The installed APK’s signature differs from this registration.</string>
+    <string name="version_mismatch">The installed build differs. Import its registration or install the matching APK.</string>
+    <string name="missing_data">Game data is incomplete. Send the matching data pack from your computer.</string>
+    <string name="wrong_data">This APK needs the game data listed in its registration.</string>
+    <string name="status_unavailable">Couldn’t check the game data. Confirm the registered APK and reopen the library.</string>
+    <string name="launch_failed">The game couldn’t open. Check that its app is enabled.</string>
+    <string name="bad_import">Couldn’t read the game registration file.</string>
+    <string name="bad_store">Couldn’t save the game library.</string>
+    <string name="wrong_title">This package is already registered to another game.</string>
+    <string name="metadata">Version %1$s / Build %2$d</string>
+</resources>

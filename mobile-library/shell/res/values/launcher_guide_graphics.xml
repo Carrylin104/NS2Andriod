@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_quality_intro">Graphics controls vary by game. Change one setting at a time and compare the same scene after restarting the game.</string>
+    <string name="guide_quality_settings">Select the game in the library, then tap Game settings under its cover.</string>
+    <string name="guide_quality_tab">Open Graphics and find the controls under Image.</string>
+    <string name="guide_quality_scale">If an outdoor scene stutters, lower the 3D rendering scale by one step. Restart and load the same save to compare sharpness and frame rate.</string>
+    <string name="guide_quality_aspect">Use Original to preserve the whole frame. Fill and crop can cut off the edges. Stretch can distort shapes.</string>
+    <string name="guide_quality_filter">Start with Linear as a baseline. If Snapdragon SGSR or AMD FSR 1 EASU is available, try it in the same scene and compare detail and frame rate.</string>
+    <string name="guide_quality_aa">Turn on FXAA anti-aliasing if edges look jagged. If the picture then looks too soft and Sharpening is available, try a low setting.</string>
+    <string name="guide_quality_monitor">Scroll to Frames and tap Frame-rate monitor. If your game only has a Show frame rate switch, turn it on there.</string>
+    <string name="guide_quality_fps">Turn on both Show frame rate and Frame rate. Restart the game to see the numbers at the selected position.</string>
+    <string name="guide_quality_readings">Use FPS to compare game performance. It counts original frames. With frame generation active, OUT counts all submitted frames, including generated ones.</string>
+</resources>

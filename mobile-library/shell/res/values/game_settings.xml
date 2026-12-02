@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_game_per_title">Per-game</string>
+    <string name="s2_game_general">General</string>
+    <string name="s2_game_graphics">Graphics</string>
+    <string name="s2_game_audio">Audio</string>
+    <string name="s2_game_preparation">Preparation</string>
+    <string name="s2_game_image">Image</string>
+    <string name="s2_game_graphics_details">Profiles and language</string>
+    <string name="s2_game_frames">Frames</string>
+    <string name="fps_monitor">Frame-rate monitor</string>
+    <string name="fps_monitor_number">Frame rate</string>
+    <string name="fps_monitor_temperatures">Device temperatures</string>
+    <string name="fps_monitor_graph">Source frame-time graph</string>
+    <string name="fps_monitor_help">Changes apply the next time you start the game. FPS counts source frames. With frame generation active, OUT counts all submitted frames, including interpolated ones.</string>
+    <string name="fps_monitor_position">Position</string>
+    <string-array name="fps_monitor_positions">
+        <item>Top left</item><item>Top right</item><item>Bottom left</item><item>Bottom right</item>
+    </string-array>
+    <string name="fps_monitor_size">Text size</string>
+    <string-array name="fps_monitor_sizes">
+        <item>Small</item><item>Normal</item><item>Large</item><item>Extra large</item>
+    </string-array>
+    <string name="s2_game_audio_phone">Game audio uses the phone’s media volume.</string>
+    <string name="s2_game_pack_state">Game pack status</string>
+    <string name="s2_game_shaders_ready">Shader library available</string>
+    <string name="s2_game_pack_unconfirmed">The standalone app is installed. Its game data could not be verified.</string>
+    <string name="s2_game_controls_unavailable">This standalone app manages its own controls.</string>
+    <string name="s2_game_restore">Restore this game’s graphics defaults</string>
+    <string name="s2_game_restore_explanation">Restore the graphics and display options from this game’s pack. Games, saves, mods and controller settings are kept.</string>
+</resources>

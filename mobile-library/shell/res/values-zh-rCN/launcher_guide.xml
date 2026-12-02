@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_quick_start">快速开始</string>
+    <string name="guide_switch">导入 Switch 游戏</string>
+    <string name="guide_switch2">启动 Switch 2 游戏</string>
+    <string name="guide_graphics">画质与帧率</string>
+    <string name="guide_input">手柄与触屏</string>
+    <string name="guide_saves">备份与恢复存档</string>
+    <string name="guide_problems">常见问题</string>
+
+    <string name="guide_pick_import">按手里的文件选择入口</string>
+    <string name="guide_import_summary">手里有已构建的 .nx2amodule 或 .nx2agame，打开「文件 → 导入已构建的安卓包」。手里有 Switch 原始游戏包，打开「文件 → 添加 Switch 游戏包」，再用电脑构建。</string>
+    <string name="guide_switch2_summary">Switch 2 的 .nup 走「文件 → Switch 2 游戏」。添加到游戏库后，启动器会调用 Swap2-Native 运行。</string>
+    <string name="guide_start_game">从游戏库启动</string>
+    <string name="guide_start_steps">点选游戏卡片，再点「开始游戏」。要调画质或手柄，打开卡片上的「游戏设置」。更多操作可以点卡片旁的「⋯」打开「选项」。</string>
+    <string name="guide_appearance">调整主题和屏幕方向</string>
+    <string name="guide_appearance_steps">打开「设置 → 界面」。在「启动器主题」切换白色、深色或跟随系统，在「屏幕方向」切换横屏、竖屏或跟随系统。</string>
+
+    <string name="guide_prepared_folder">经常导入时，可以从「文件」选择自动导入文件夹，把已构建的框架和数据包放进去。目录里的 Switch 原包会被识别，需要另行构建。</string>
+
+    <string name="guide_engine">先准备 Swap2-Native</string>
+    <string name="guide_engine_steps">在 Android 13 或更新版本上安装支持直接打开游戏的 Swap2-Native。首次使用时，在引擎里按提示开启文件访问权限。</string>
+    <string name="guide_nup_permissions">点「开始游戏」打开 Swap2-Native。如果系统询问是否允许，点「本次允许」。初次启动时，引擎可能需要准备运行数据和着色器。</string>
+    <string name="guide_nup_cover">在 Switch 2 卡片上打开「选项 → 选择封面图片」，从手机选择图片。版本会显示在选中的主卡片上。</string>
+
+    <string name="guide_graphics_steps">选中支持的游戏，从「游戏设置 → 画面」调整 3D 渲染比例、画面比例和缩放滤镜。部分游戏还提供锐化、FXAA 抗锯齿和性能预设。</string>
+    <string name="guide_graphics_tune">室外卡顿时，可先把 3D 渲染比例调低一档，再从同一存档比较帧率和画面。在意锯齿时，先试 FXAA，再按观感微调锐化。可用选项随游戏和运行方式而异。</string>
+    <string name="guide_fps_steps">有「帧率监测」的游戏，可在「游戏设置 → 画面」的「帧」里打开监测，重新进入游戏查看。帧率上限只控制目标上限，实际速度取决于游戏场景和设备。</string>
+    <string name="guide_fps_numbers">FPS 是游戏实际渲染的帧数。开启插帧后，OUT 显示包含插入帧的总输出帧数。要比较游戏本身的性能，查看 FPS。</string>
+
+    <string name="guide_controller_steps">竖屏点底栏「手柄」，横屏点「操作」。蓝牙手柄可点「配对蓝牙手柄」进入系统配对，USB 手柄直接接入。连接后进「按键测试」，确认按键、十字键、摇杆和扳机有响应。</string>
+    <string name="guide_mapping_steps">打开「按键映射」，选择或编辑方案，完成后点「保存设置」。支持单游戏映射的游戏，可以从「游戏设置」进入映射。</string>
+    <string name="guide_touch_steps">支持触屏编辑的游戏可从「游戏设置」打开「触屏布局编辑器」。Switch 2 游戏的触屏和手柄设置在 Swap2-Native 里调整。</string>
+
+    <string name="guide_save_backup">先在游戏内存档，再回到游戏库。选中支持存档管理的游戏，在「选项」里点「备份存档」。</string>
+    <string name="guide_save_restore">从同一游戏的「选项 → 恢复存档备份」打开时间线，按时间选择备份。恢复前会先备份当前进度。</string>
+    <string name="guide_save_move">本地游戏支持从「选项 → 导出存档」保存 .nx2asave 文件。换机后，选中同一个游戏，通过「导入存档」读入该文件。</string>
+    <string name="guide_switch2_saves">Switch 2 存档由 Swap2-Native 管理。迁移前请先保留该引擎里的存档。</string>
+
+    <string name="guide_game_missing">游戏没有出现在库里</string>
+    <string name="guide_game_missing_steps">在「文件 → 导入任务中心」看任务是否完成。已构建的安卓游戏需要匹配的框架和数据，单独导入框架后还需补数据包。移除过的条目可以在「文件 → 已移除的游戏」找回。</string>
+    <string name="guide_diagnostics_steps">启动失败时，从游戏的「选项 → 启动诊断」查看出错阶段或导出报告。页面出现「用兼容模式重试」时，可以从这里再试一次。</string>
+    <string name="guide_game_cleanup">移除条目和清理数据</string>
+    <string name="guide_game_cleanup_steps">想暂时隐藏游戏，在「选项」里选「从列表移除」。想腾出手机空间，在支持的本地游戏设置中用「删除游戏」。清理前可先导出一份存档备份。</string>
+</resources>

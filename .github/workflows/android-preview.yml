@@ -1,0 +1,52 @@
+name: Android preview
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: 27.2.12479018
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check import signing and registration
+        run: |
+          python -m unittest discover -s tests -p test_autoport.py
+          python -m unittest discover -s tests -p test_mobile_library.py
+      - name: Install Android build tools
+        shell: bash
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          sdk="$RUNNER_TEMP/ns2andriod-sdk"
+          mkdir -p "$sdk"
+          "$sdkmanager" --sdk_root="$sdk" --licenses < <(yes)
+          "$sdkmanager" --sdk_root="$sdk" \
+            'platforms;android-35' 'build-tools;35.0.1' "ndk;$NDK_VERSION"
+      - name: Build and verify the empty preview APK
+        shell: bash
+        run: |
+          sdk="$RUNNER_TEMP/ns2andriod-sdk"
+          output="$RUNNER_TEMP/ns2andriod-preview"
+          export ANDROID_NDK_HOME="$sdk/ndk/$NDK_VERSION"
+          python -m porter shell --preview --sdk "$sdk" --out "$output"
+          "$sdk/build-tools/35.0.1/zipalign" -c -P 16 4 "$output/NS2Andriod-Preview.apk"
+          cd "$output"
+          sha256sum NS2Andriod-Preview.apk > NS2Andriod-Preview.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns2andriod-preview-disposable-signing
+          path: ${{ runner.temp }}/ns2andriod-preview/
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_quality_intro">不同游戏支持的画面选项会有所不同。每次改一项，重启游戏后在同一场景比较效果。</string>
+    <string name="guide_quality_settings">在游戏库选中要调整的游戏，点击封面下方的「游戏设置」。</string>
+    <string name="guide_quality_tab">进入「画面」，找到「画面效果」里的选项。</string>
+    <string name="guide_quality_scale">室外卡顿时，先把「3D 渲染比例」调低一档。重启游戏并加载同一个存档，比较清晰度和帧率。</string>
+    <string name="guide_quality_aspect">「原始比例」保留完整画面。「等比裁切」填满屏幕，但可能裁掉边缘。「拉伸全屏」可能让画面变形。</string>
+    <string name="guide_quality_filter">先选「线性」作对照。如果有「骁龙 SGSR」或「AMD FSR 1 EASU」，可以换一种，再在同一场景比较细节和帧率。</string>
+    <string name="guide_quality_aa">边缘锯齿明显时，试着打开「FXAA 抗锯齿」。如果画面偏软，且游戏支持「锐化」，可以从低档试起。</string>
+    <string name="guide_quality_monitor">向下滑到「帧」，点击「帧率监测」。如果游戏只显示「显示帧率」开关，直接打开即可。</string>
+    <string name="guide_quality_fps">打开「显示帧率」和「帧率数字」。重新启动游戏后，在所选的显示位置查看数字。</string>
+    <string name="guide_quality_readings">比较游戏性能时看 FPS，它统计原始帧。开启插帧后，OUT 统计提交的全部帧，包含插入的帧。</string>
+</resources>

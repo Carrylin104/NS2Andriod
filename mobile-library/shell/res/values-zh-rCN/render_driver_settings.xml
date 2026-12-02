@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s2_game_language">游戏语言</string>
+    <string name="s2_game_language_value">游戏语言 · %1$s</string>
+    <string name="s2_game_auto_saved">更改会自动保存。</string>
+    <string name="s2_game_scene">场景</string>
+    <string name="s2_game_dynamic">动态分辨率</string>
+    <string name="s2_game_dynamic_help">开启后，运行时按 GPU 帧耗时调整 3D 渲染比例。</string>
+    <string name="s2_game_async">异步图形回放</string>
+    <string name="s2_game_gpu_memory">GPU 内存映射</string>
+    <string name="s2_game_gpu_timing">GPU 计时</string>
+    <string-array name="s2_game_gpu_memory_modes"><item>运行时默认</item><item>共享映射</item><item>复制缓冲区</item></string-array>
+    <string-array name="s2_game_gpu_placed_modes"><item>运行时默认</item><item>共享映射</item><item>直接映射</item><item>复制缓冲区</item></string-array>
+    <string-array name="s2_game_gpu_timing_modes"><item>运行时默认</item><item>按区段</item><item>按提交</item></string-array>
+    <string name="s2_driver_manager">Vulkan 驱动</string>
+    <string name="s2_driver_selected">驱动选择</string>
+    <string name="s2_driver_inherit">沿用全局设置</string>
+    <string name="s2_driver_system">系统驱动</string>
+    <string name="s2_driver_packaged">游戏自带驱动</string>
+    <string name="s2_driver_packages">驱动包</string>
+    <string name="s2_driver_import">安装驱动 ZIP</string>
+    <string name="s2_driver_checked">✓ %1$s</string>
+    <string name="s2_driver_installed">已安装 %1$s。</string>
+    <string name="s2_driver_installing">正在检查并解包驱动…</string>
+    <string name="s2_driver_invalid">无法安装此 ARM64 Vulkan 驱动 ZIP。</string>
+    <string name="s2_driver_apply_failed">无法应用选择的 Vulkan 驱动。</string>
+    <string name="s2_driver_launch_note">兼容的游戏会在下次启动时使用此设置。</string>
+    <string-array name="s2_upscale_modes"><item>线性</item><item>骁龙 SGSR</item><item>AMD FSR 1 EASU</item></string-array>
+    <string name="s2_temporal_upscale">时序超分（试验）</string>
+    <string-array name="s2_temporal_upscale_modes"><item>关闭</item><item>骁龙 SGSR 2</item><item>AMD FSR 3.1</item></string-array>
+    <string-array name="s2_game_languages">
+        <item>游戏默认</item>
+        <item>跟随手机</item>
+        <item>English</item>
+        <item>日本語</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Italiano</item>
+        <item>Русский</item>
+        <item>한국어</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+    </string-array>
+    <string-array name="s2_game_scales">
+        <item>100%</item>
+        <item>85%</item>
+        <item>75%</item>
+        <item>67%</item>
+        <item>60%</item>
+        <item>50%</item>
+    </string-array>
+    <string-array name="s2_game_frame_rates">
+        <item>游戏默认</item>
+        <item>30 FPS</item>
+        <item>60 FPS</item>
+    </string-array>
+    <string-array name="s2_game_dynamic_modes">
+        <item>游戏默认</item>
+        <item>关闭</item>
+        <item>画质</item>
+        <item>均衡</item>
+        <item>性能</item>
+    </string-array>
+    <string-array name="s2_game_async_modes">
+        <item>游戏默认</item>
+        <item>关闭</item>
+        <item>开启</item>
+    </string-array>
+</resources>

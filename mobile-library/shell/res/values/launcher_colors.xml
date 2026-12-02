@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_light_background">#F6F9FC</color>
+    <color name="launcher_dark_background">#101A2D</color>
+    <color name="launcher_light_accent">#533AF1</color>
+    <color name="launcher_dark_accent">#B9AEFF</color>
+    <color name="ns2_icon_background">#161616</color>
+
+    <declare-styleable name="LauncherPalette">
+        <attr name="launcherBackground" format="color" />
+        <attr name="launcherSurface" format="color" />
+        <attr name="launcherOutline" format="color" />
+        <attr name="launcherText" format="color" />
+        <attr name="launcherMuted" format="color" />
+        <attr name="launcherAccent" format="color" />
+        <attr name="launcherOnAccent" format="color" />
+        <attr name="launcherSelection" format="color" />
+        <attr name="launcherRipple" format="color" />
+        <attr name="launcherDestructive" format="color" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_pad_open_detail">在游戏库底栏点「手柄」，横屏时点「操作」。使用 USB 手柄时，接上后查看「已连接的手柄」列表。</string>
+    <string name="guide_pad_pair_detail">让手柄进入配对模式，再点「配对蓝牙手柄」。在安卓蓝牙设置里找到手柄名称并确认配对。返回 NS2Andriod 后，查看手柄是否出现在已连接列表。</string>
+    <string name="guide_pad_test_detail">连接后打开「按键测试」。如果连了多个手柄，先在要测试的手柄上按一个键。再试按键和十字键，拨动摇杆、按下扳机，观察页面有没有响应。</string>
+    <string name="guide_pad_mapping_detail">回到「手柄」页，打开「按键映射」。这里修改默认映射，使用默认方案的游戏会沿用这套设置。</string>
+    <string name="guide_pad_profile_detail">想保留一套独立的映射，先点「按键映射方案」，进入「方案 1」「方案 2」或「方案 3」，再修改按键。</string>
+    <string name="guide_pad_choose_button">选择要映射的按键</string>
+    <string name="guide_pad_button_detail">在映射页点想修改的按键行，例如 A。</string>
+    <string name="guide_pad_choose_output">选择输出按键</string>
+    <string name="guide_pad_output_detail">在选择页点希望游戏收到的按键。截图以把 A 映射成 B 为例。</string>
+    <string name="guide_pad_save_detail">点映射页面底部的「保存设置」。支持单游戏映射的游戏，可从「游戏设置」进入「操作」下的「按键映射」，选用已保存的方案，再点「保存设置」。</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_step_number">%1$d. %2$s</string>
+    <string name="guide_raw_intro">这个流程会用电脑把受支持的 Switch 原包构建成安卓版本。截图里的 Example 文件名用于演示，请选择你自己的游戏包。</string>
+    <string name="guide_prepared_title">导入安卓成品包</string>
+    <string name="guide_prepared_intro">准备同一游戏同一版本的 .nx2amodule 和 .nx2agame。游戏库已有匹配框架时，可单选数据包。红框标出截图里的操作位置。</string>
+    <string name="guide_step_files">点游戏库底栏的「文件」。</string>
+    <string name="guide_step_switch_menu">在文件菜单中点「添加 Switch 游戏包」。</string>
+    <string name="guide_step_switch_base">点「选择游戏本体」，打开系统文件选择器。</string>
+    <string name="guide_pick_nsp">点选本体文件</string>
+    <string name="guide_step_pick_base">进入存放游戏包的文件夹，点选本体文件。更新和 DLC 留到下一步。</string>
+    <string name="guide_step_update">有对应的更新或 DLC 时，从这里添加。只有本体时，跳到「开始移植到手机」。</string>
+    <string name="guide_pick_optional">点选更新或 DLC</string>
+    <string name="guide_step_pick_update">点选与本体对应的更新或 DLC。需要选多个时，长按第一个再多选，操作和「导入安卓成品包」的多选截图相同。</string>
+    <string name="guide_step_switch_build">用 USB 接上电脑，允许 USB 调试，在电脑运行 Start-AutoPort.cmd，然后点「开始移植到手机」。</string>
+    <string name="guide_step_progress">从「文件 → 导入任务中心」查看构建和传输进度。完成后回游戏库启动。</string>
+    <string name="guide_step_prepared_menu">点「导入已构建的安卓包」，打开系统文件选择器。</string>
+    <string name="guide_hold_module">长按框架文件</string>
+    <string name="guide_step_hold_module">长按 .nx2amodule 文件，进入多选模式。</string>
+    <string name="guide_pick_data">点选配套数据包</string>
+    <string name="guide_step_pick_data">再点一下同版本的 .nx2agame，把它一起选中。</string>
+    <string name="guide_confirm_file">确认所选文件</string>
+    <string name="guide_step_confirm_prepared">确认已选中框架和数据包，再点文件选择器上方的「选择」导入。</string>
+    <string name="guide_step_switch2_menu">在文件菜单中点「Switch 2 游戏」。</string>
+    <string name="guide_step_register">点「添加到游戏库」，打开系统文件选择器。</string>
+    <string name="guide_pick_nup">点选 .nup 文件</string>
+    <string name="guide_step_pick_nup">进入存放游戏的文件夹，点选小写 .nup 扩展名的文件。截图以手机内部存储的 Switch2/Games 为例。</string>
+    <string name="guide_back_library">返回游戏库</string>
+    <string name="guide_step_back_library">看到添加成功提示后，点左上角的返回，逐级回到游戏库。</string>
+    <string name="guide_select_card">选中游戏卡片</string>
+    <string name="guide_step_select_card">在游戏库里点新加入的 Switch 2 卡片，主卡片会显示这个游戏和版本。</string>
+</resources>
